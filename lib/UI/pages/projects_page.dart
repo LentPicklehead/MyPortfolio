@@ -25,8 +25,10 @@ class _ProjectsPageState extends State<ProjectsPage> {
   final List<String> _categories = const [
     'All',
     'Full Stack',
-    'Enterprise Portals',
     'Mobile & Flutter',
+    'Back End & APIs',
+    'Front End',
+    'Security & Auth',
     'Cloud & DevOps',
   ];
 
