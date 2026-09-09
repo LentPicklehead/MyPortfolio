@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Phil Hope - Full Stack Developer Portfolio">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Phil Hope Portfolio">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Phil Hope | Full Stack Developer</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      background-color: #0A0D14;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    #loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      user-select: none;
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #F8FAFC;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, monospace;
+    }
+
+    .brand-accent {
+      color: #00E5FF;
+      font-weight: bold;
+      margin: 0 2px;
+    }
+
+    .loader-track {
+      width: 180px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-bar {
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, #00E5FF, #38BDF8);
+      border-radius: 6px;
+      position: absolute;
+      animation: indeterminate 1.5s infinite ease-in-out;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+    }
+
+    .loading-status {
+      color: #64748B;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes indeterminate {
+      0% {
+        left: -40%;
+      }
+      50% {
+        left: 40%;
+      }
+      100% {
+        left: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-container">
+    <div class="brand-logo">
+      <span class="brand-accent">&lt;</span>PhilHope<span class="brand-accent">.dev /&gt;</span>
+    </div>
+    <div class="loader-track">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loading-status">Initializing developer environment...</div>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
