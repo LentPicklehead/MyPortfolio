@@ -1,4 +1,4 @@
-# ⚡ Modern Full-Stack Developer Portfolio
+# ⚡ Modern Full-Stack Developer Portfolio By Phil Hope
 
 A sleek, responsive, cyberpunk-inspired developer portfolio web application built with **Flutter for Web** and backed by **Google Firebase** (Authentication & Cloud Firestore). Designed to showcase full-stack projects, career experience, interactive technical skills, and client recommendations with high aesthetic polish and smooth animations.
 
