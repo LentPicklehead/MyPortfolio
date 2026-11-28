@@ -93,11 +93,11 @@ class PortfolioData {
   static const String website = 'https://philhope.dev';
 
   static const String heroBio =
-      "I'm Phil Hope, a Full Stack Developer based in Brisbane. I specialize in designing and engineering high-performance, scalable web and mobile applications. With a foundation of 8 years in hardware systems and extensive experience in .NET, Angular, React, Flutter, and Azure, I build software that solves complex real-world problems.";
+      "Hi! I'm Phil Hope, a Brisbane-based Full Stack Developer who loves turning messy, real-world problems into smooth web and mobile apps. Before diving deep into the software world, I spent 8 years working diagnosing and repairing hardware systems, which means I care just as much about what’s happening under the hood as I do about the pixels on the screen. Whether I’m building backends in .NET and Azure or crafting interfaces with Flutter, Angular, and React, I’m all about building things that are fast, scalable, and genuinely enjoyable to use";
 
   static const String aboutMeFull =
-      "My journey into technology began in hardware, where I spent 8 years as a hardware technician troubleshooting, repairing, and optimizing complex electronic architectures. That analytical discipline naturally transitioned into software engineering, where I architect end-to-end full stack solutions.\n\n"
-      "Over the years, I've delivered mission-critical web platforms, banking-grade authentication systems, automated Azure CI/CD pipelines, and cross-platform Flutter applications. Beyond the terminal, I'm a proud father and husband who enjoys hiking, camping in the Australian outdoors, gaming, and exploring emerging open-source technologies.";
+      "My path into technology started with a screwdriver and a multimeter. For 8 years, I worked as a hardware technician diagnosing faults, repairing motherboards, and trouble-shooting complex electronics. Inventively, that love for getting tinkering and problem solving led me drew me into software engineering, where I bring that same analytical curiosity to building complete, end-to-end full stack applications.\n\n"
+      "Fast-forward to today, and I’ve helped build everything from mission-critical web platforms and banking-grade authentication systems to automated Azure CI/CD pipelines and cross-platform Flutter apps. When my laptop closes, I’m a lucky husband and proud dad. To mix it up, I am usually found out on a hiking trail or camping in the Australian outdoors, gaming, or pushing my PC to the brink while running the latest LLM's locally.";
 
   static const List<TechSkillGroup> skillGroups = [
     TechSkillGroup(
@@ -110,7 +110,6 @@ class PortfolioData {
         'React & Next.js',
         'HTML5 & CSS',
         'Sass / SCSS',
-        'Jaspr',
         'Bootstrap 5',
       ],
     ),
@@ -131,7 +130,6 @@ class PortfolioData {
     TechSkillGroup(
       title: 'Cloud & DevOps',
       skills: [
-        'Microsoft Azure',
         'Azure DevOps & CI/CD',
         'Azure App Services',
         'Azure Logic Apps',
@@ -161,7 +159,7 @@ class PortfolioData {
       client: 'Australian Money Market (AMM)',
       category: 'Cloud & DevOps',
       description:
-          'Architected and executed the migration of a mission-critical CRM system from single virtual machine IIS hosting to modern Azure App Service and Azure SQL.',
+          'Helped plan and execute the migration of a mission-critical CRM system from a single virtual machine IIS hosting to a modern Azure App Service and Azure SQL Server.',
       milestones: [
         'Migrated legacy on-premise databases and applications to Azure Cloud.',
         'Significantly improved system uptime, scalability, and disaster recovery.',
@@ -491,7 +489,7 @@ class PortfolioData {
       degree: 'Bachelor of Information Technology',
       institution: 'University of Southern Queensland',
       period: '06/2025 – Present (Final Year)',
-      highlight: 'GPA: 6.56 / 7.0',
+      highlight: 'GPA: 6.58 / 7.0',
       details:
           'Majoring in Software Application Development. Only 4 subjects remaining before graduation with a light 2-subject trimester load, actively seeking full-time opportunities.',
     ),

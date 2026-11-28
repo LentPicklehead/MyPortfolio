@@ -18,6 +18,8 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment:
           centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -26,10 +28,10 @@ class SectionHeader extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: AppColors.cyan.withValues(alpha: 0.1),
+              color: colors.cyan.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: AppColors.cyan.withValues(alpha: 0.3),
+                color: colors.cyan.withValues(alpha: 0.3),
               ),
             ),
             child: Text(
@@ -37,7 +39,7 @@ class SectionHeader extends StatelessWidget {
               style: GoogleFonts.spaceGrotesk(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: AppColors.cyan,
+                color: colors.cyan,
                 letterSpacing: 1.2,
               ),
             ),
@@ -50,7 +52,7 @@ class SectionHeader extends StatelessWidget {
           style: GoogleFonts.spaceGrotesk(
             fontSize: 34,
             fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+            color: colors.textPrimary,
             letterSpacing: -0.5,
           ),
         ),
@@ -63,7 +65,7 @@ class SectionHeader extends StatelessWidget {
               textAlign: centered ? TextAlign.center : TextAlign.start,
               style: GoogleFonts.inter(
                 fontSize: 16,
-                color: AppColors.textSecondary,
+                color: colors.textSecondary,
                 height: 1.5,
               ),
             ),

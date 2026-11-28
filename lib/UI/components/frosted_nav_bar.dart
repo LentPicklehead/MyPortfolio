@@ -7,15 +7,20 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../data/portfolio_data.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/url_helper.dart';
+import 'theme_toggle_switch.dart';
 
 class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
   final int selectedIndex;
   final Function(int) onTabSelected;
+  final bool isDarkMode;
+  final ValueChanged<bool> onThemeChanged;
 
   const FrostedNavBar({
     super.key,
     required this.selectedIndex,
     required this.onTabSelected,
+    required this.isDarkMode,
+    required this.onThemeChanged,
   });
 
   @override
@@ -23,6 +28,7 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final screenWidth = MediaQuery.sizeOf(context).width;
     final showMobileNav = screenWidth < 850;
     final showSocialIcons = screenWidth >= 1320;
@@ -36,9 +42,9 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
             height: 72,
             padding: EdgeInsets.symmetric(horizontal: showMobileNav ? 16 : 24),
             decoration: BoxDecoration(
-              color: AppColors.background.withValues(alpha: 0.8),
-              border: const Border(
-                bottom: BorderSide(color: AppColors.border, width: 1),
+              color: colors.background.withValues(alpha: 0.84),
+              border: Border(
+                bottom: BorderSide(color: colors.border, width: 1),
               ),
             ),
             child: Row(
@@ -58,7 +64,7 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                         Text(
                           '<',
                           style: GoogleFonts.firaCode(
-                            color: AppColors.cyan,
+                            color: colors.cyan,
                             fontSize: showMobileNav ? 17 : 20,
                             fontWeight: FontWeight.bold,
                           ),
@@ -66,7 +72,7 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                         Text(
                           'PhilHope',
                           style: GoogleFonts.spaceGrotesk(
-                            color: AppColors.textPrimary,
+                            color: colors.textPrimary,
                             fontSize: showMobileNav ? 17 : 20,
                             fontWeight: FontWeight.bold,
                             letterSpacing: -0.5,
@@ -75,7 +81,7 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                         Text(
                           '.dev />',
                           style: GoogleFonts.firaCode(
-                            color: AppColors.cyan,
+                            color: colors.cyan,
                             fontSize: showMobileNav ? 17 : 20,
                             fontWeight: FontWeight.bold,
                           ),
@@ -113,32 +119,32 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                       if (showSocialIcons) ...[
                         const SizedBox(width: 8),
-                        const SizedBox(
+                        SizedBox(
                           height: 24,
                           child: VerticalDivider(
-                            color: AppColors.border,
+                            color: colors.border,
                             width: 20,
                           ),
                         ),
                         IconButton(
                           tooltip: 'GitHub Profile',
-                          icon: const FaIcon(
+                          icon: FaIcon(
                             FontAwesomeIcons.github,
                             size: 18,
-                            color: AppColors.textSecondary,
+                            color: colors.textSecondary,
                           ),
-                          hoverColor: AppColors.cyan.withValues(alpha: 0.1),
+                          hoverColor: colors.cyan.withValues(alpha: 0.1),
                           onPressed: () =>
                               UrlHelper.openUrl(PortfolioData.github),
                         ),
                         IconButton(
                           tooltip: 'LinkedIn Profile',
-                          icon: const FaIcon(
+                          icon: FaIcon(
                             FontAwesomeIcons.linkedinIn,
                             size: 18,
-                            color: AppColors.textSecondary,
+                            color: colors.textSecondary,
                           ),
-                          hoverColor: AppColors.cyan.withValues(alpha: 0.1),
+                          hoverColor: colors.cyan.withValues(alpha: 0.1),
                           onPressed: () =>
                               UrlHelper.openUrl(PortfolioData.linkedin),
                         ),
@@ -146,9 +152,9 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                       const SizedBox(width: 10),
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.cyan,
-                          side: const BorderSide(
-                            color: AppColors.cyan,
+                          foregroundColor: colors.cyan,
+                          side: BorderSide(
+                            color: colors.cyan,
                             width: 1.5,
                           ),
                           padding: const EdgeInsets.symmetric(
@@ -169,15 +175,20 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                           ),
                         ),
                       ),
+                      const SizedBox(width: 12),
+                      ThemeToggleSwitch(
+                        isDarkMode: isDarkMode,
+                        onChanged: onThemeChanged,
+                      ),
                     ],
                   )
                 else
                   // Mobile Hamburger
                   Builder(
                     builder: (context) => IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.menu_rounded,
-                        color: AppColors.textPrimary,
+                        color: colors.textPrimary,
                       ),
                       onPressed: () => Scaffold.of(context).openDrawer(),
                     ),
@@ -211,9 +222,10 @@ class _NavTabState extends State<_NavTab> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final activeColor = widget.isSelected
-        ? AppColors.cyan
-        : (_isHovered ? AppColors.textPrimary : AppColors.textSecondary);
+        ? colors.cyan
+        : (_isHovered ? colors.textPrimary : colors.textSecondary);
 
     return InkWell(
       onTap: widget.onTap,
@@ -221,7 +233,7 @@ class _NavTabState extends State<_NavTab> {
       mouseCursor: SystemMouseCursors.click,
       borderRadius: BorderRadius.circular(8),
       hoverColor: Colors.transparent,
-      splashColor: AppColors.cyan.withValues(alpha: 0.1),
+      splashColor: colors.cyan.withValues(alpha: 0.1),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
         child: Column(
@@ -243,12 +255,12 @@ class _NavTabState extends State<_NavTab> {
               height: 2,
               width: widget.isSelected ? 20 : 0,
               decoration: BoxDecoration(
-                color: AppColors.cyan,
+                color: colors.cyan,
                 borderRadius: BorderRadius.circular(2),
                 boxShadow: widget.isSelected
                     ? [
                         BoxShadow(
-                          color: AppColors.cyan.withValues(alpha: 0.8),
+                          color: colors.cyan.withValues(alpha: 0.7),
                           blurRadius: 6,
                         ),
                       ]

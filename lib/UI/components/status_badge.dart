@@ -15,21 +15,23 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(24),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: AppColors.emerald.withValues(alpha: 0.1),
+          color: colors.emerald.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: AppColors.emerald.withValues(alpha: 0.3),
+            color: colors.emerald.withValues(alpha: 0.3),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.emerald.withValues(alpha: 0.08),
+              color: colors.emerald.withValues(alpha: 0.08),
               blurRadius: 12,
               offset: const Offset(0, 2),
             ),
@@ -42,11 +44,11 @@ class StatusBadge extends StatelessWidget {
               width: 8,
               height: 8,
               decoration: BoxDecoration(
-                color: AppColors.emerald,
+                color: colors.emerald,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.emerald.withValues(alpha: 0.6),
+                    color: colors.emerald.withValues(alpha: 0.6),
                     blurRadius: 6,
                     spreadRadius: 2,
                   ),
@@ -65,7 +67,7 @@ class StatusBadge extends StatelessWidget {
               child: Text(
                 label,
                 style: GoogleFonts.inter(
-                  color: AppColors.emerald,
+                  color: colors.emerald,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),

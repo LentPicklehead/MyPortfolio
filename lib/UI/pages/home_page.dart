@@ -9,6 +9,7 @@ import '../../utils/url_helper.dart';
 import '../components/hover_card.dart';
 import '../components/max_width_container.dart';
 import '../components/responsive_layout.dart';
+import '../components/scroll_reveal.dart';
 import '../components/section_header.dart';
 import '../components/status_badge.dart';
 import '../components/tech_chip.dart';
@@ -56,6 +57,7 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _buildHero(BuildContext context) {
+    final colors = context.colors;
     final isMobile = ResponsiveLayout.isMobile(context);
     final isDesktop = ResponsiveLayout.isDesktop(context);
 
@@ -74,12 +76,18 @@ class HomePage extends StatelessWidget {
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
+            const CircleAvatar(
+              radius: 32,
+              backgroundImage: AssetImage('assets/images/Me-150x144.jpg'),
+              backgroundColor: Colors.transparent,
+            ),
+            const SizedBox(width: 12),
             Text(
               "Hi, I'm ",
               style: GoogleFonts.spaceGrotesk(
                 fontSize: isMobile ? 32 : 44,
                 fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
+                color: colors.textPrimary,
                 letterSpacing: -1,
               ),
             ),
@@ -88,7 +96,7 @@ class HomePage extends StatelessWidget {
               style: GoogleFonts.spaceGrotesk(
                 fontSize: isMobile ? 32 : 44,
                 fontWeight: FontWeight.bold,
-                color: AppColors.cyan,
+                color: colors.cyan,
                 letterSpacing: -1,
               ),
             ),
@@ -107,7 +115,7 @@ class HomePage extends StatelessWidget {
                 style: GoogleFonts.firaCode(
                   fontSize: isMobile ? 20 : 28,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.sky,
+                  color: colors.sky,
                 ),
               ),
               Expanded(
@@ -119,7 +127,7 @@ class HomePage extends StatelessWidget {
                       textStyle: GoogleFonts.spaceGrotesk(
                         fontSize: isMobile ? 20 : 28,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.sky,
+                        color: colors.sky,
                       ),
                       speed: const Duration(milliseconds: 70),
                     ),
@@ -128,7 +136,7 @@ class HomePage extends StatelessWidget {
                       textStyle: GoogleFonts.spaceGrotesk(
                         fontSize: isMobile ? 20 : 28,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.sky,
+                        color: colors.sky,
                       ),
                       speed: const Duration(milliseconds: 70),
                     ),
@@ -137,7 +145,7 @@ class HomePage extends StatelessWidget {
                       textStyle: GoogleFonts.spaceGrotesk(
                         fontSize: isMobile ? 20 : 28,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.sky,
+                        color: colors.sky,
                       ),
                       speed: const Duration(milliseconds: 70),
                     ),
@@ -146,7 +154,7 @@ class HomePage extends StatelessWidget {
                       textStyle: GoogleFonts.spaceGrotesk(
                         fontSize: isMobile ? 20 : 28,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.sky,
+                        color: colors.sky,
                       ),
                       speed: const Duration(milliseconds: 70),
                     ),
@@ -165,7 +173,7 @@ class HomePage extends StatelessWidget {
             PortfolioData.heroBio,
             style: GoogleFonts.inter(
               fontSize: 16,
-              color: AppColors.textSecondary,
+              color: colors.textSecondary,
               height: 1.6,
             ),
           ),
@@ -180,8 +188,8 @@ class HomePage extends StatelessWidget {
           children: [
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.cyan,
-                foregroundColor: Colors.black,
+                backgroundColor: colors.cyan,
+                foregroundColor: colors.onPrimary,
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -200,8 +208,8 @@ class HomePage extends StatelessWidget {
             ),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.textPrimary,
-                side: const BorderSide(color: AppColors.borderLight, width: 1.5),
+                foregroundColor: colors.textPrimary,
+                side: BorderSide(color: colors.borderLight, width: 1.5),
                 padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -219,7 +227,7 @@ class HomePage extends StatelessWidget {
             ),
             TextButton.icon(
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.textSecondary,
+                foregroundColor: colors.textSecondary,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               ),
               onPressed: () => onNavigate(2),
@@ -238,7 +246,7 @@ class HomePage extends StatelessWidget {
     );
 
     final rightTerminalCard = HoverCard(
-      borderColor: AppColors.sky,
+      borderColor: colors.sky,
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,17 +254,38 @@ class HomePage extends StatelessWidget {
           // Terminal Window Dots
           Row(
             children: [
-              Container(width: 10, height: 10, decoration: const BoxDecoration(color: Color(0xFFEF4444), shape: BoxShape.circle)),
+              Container(
+                width: 10,
+                height: 10,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFEF4444),
+                  shape: BoxShape.circle,
+                ),
+              ),
               const SizedBox(width: 8),
-              Container(width: 10, height: 10, decoration: const BoxDecoration(color: Color(0xFFF59E0B), shape: BoxShape.circle)),
+              Container(
+                width: 10,
+                height: 10,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFF59E0B),
+                  shape: BoxShape.circle,
+                ),
+              ),
               const SizedBox(width: 8),
-              Container(width: 10, height: 10, decoration: const BoxDecoration(color: Color(0xFF10B981), shape: BoxShape.circle)),
+              Container(
+                width: 10,
+                height: 10,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF10B981),
+                  shape: BoxShape.circle,
+                ),
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
                   'phil@brisbane: ~ (fullstack)',
                   style: GoogleFonts.firaCode(
-                    color: AppColors.textMuted,
+                    color: colors.textMuted,
                     fontSize: 12,
                   ),
                 ),
@@ -264,24 +293,24 @@ class HomePage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          const Divider(color: AppColors.border, height: 1),
+          Divider(color: colors.border, height: 1),
           const SizedBox(height: 16),
 
-          _buildTerminalRow('Role', 'Full Stack Software Engineer', AppColors.cyan),
-          _buildTerminalRow('Specialty', 'Angular, Flutter, .NET, React', AppColors.sky),
-          _buildTerminalRow('Cloud', 'Azure, Firebase, DevOps, Logic Apps', AppColors.indigo),
-          _buildTerminalRow('Education', 'BIT (SW Dev) • USQ (GPA 6.56)', AppColors.emerald),
-          _buildTerminalRow('Accolade', 'Graduate of the Year • TAFE QLD', AppColors.amber),
-          _buildTerminalRow('Roots', '8 Years Hardware Technician', AppColors.textPrimary),
-          _buildTerminalRow('Status', 'Open to Full-Time Roles', AppColors.emerald),
+          _buildTerminalRow(context, 'Role', 'Full Stack Software Engineer', colors.cyan),
+          _buildTerminalRow(context, 'Specialty', 'Angular, Flutter, .NET, React', colors.sky),
+          _buildTerminalRow(context, 'Cloud', 'Azure, Firebase, DevOps, Logic Apps', colors.indigo),
+          _buildTerminalRow(context, 'Education', 'BIT (SW Dev) • USQ (GPA 6.58)', colors.emerald),
+          _buildTerminalRow(context, 'Accolade', 'Graduate of the Year • TAFE QLD', colors.amber),
+          _buildTerminalRow(context, 'Roots', '8 Years Hardware Technician', colors.textPrimary),
+          _buildTerminalRow(context, 'Status', 'Open to Full-Time Roles', colors.emerald),
 
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: colors.surface,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: colors.border),
             ),
             child: Row(
               children: [
@@ -290,7 +319,7 @@ class HomePage extends StatelessWidget {
                     '\$ echo "Scalable code that delivers impact"',
                     softWrap: true,
                     style: GoogleFonts.firaCode(
-                      color: AppColors.cyan,
+                      color: colors.cyan,
                       fontSize: 12,
                     ),
                   ),
@@ -300,7 +329,7 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
-    ).animate().fadeIn(delay: 350.ms, duration: 600.ms).slideX(begin: 0.1, end: 0);
+    ).animate().fadeIn(delay: 500.ms, duration: 600.ms).slideX(begin: 0.3, end: 0);
 
     if (!isDesktop) {
       return Column(
@@ -316,8 +345,9 @@ class HomePage extends StatelessWidget {
       );
     }
 
+    // On larger screens, vertically center rightTerminalCard alongside leftColumn
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(flex: 7, child: leftColumn),
         const SizedBox(width: 48),
@@ -326,7 +356,13 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildTerminalRow(String label, String value, Color valueColor) {
+  Widget _buildTerminalRow(
+    BuildContext context,
+    String label,
+    String value,
+    Color valueColor,
+  ) {
+    final colors = context.colors;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -337,7 +373,7 @@ class HomePage extends StatelessWidget {
             child: Text(
               '$label:',
               style: GoogleFonts.firaCode(
-                color: AppColors.textMuted,
+                color: colors.textMuted,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
@@ -364,42 +400,67 @@ class HomePage extends StatelessWidget {
     final metrics = [
       {'val': '6+ Years', 'label': 'Software Engineering'},
       {'val': '8 Years', 'label': 'Hardware Diagnostics'},
-      {'val': '6.56 GPA', 'label': 'Software Dev (USQ)'},
+      {'val': '6.58 GPA', 'label': 'Software Dev (USQ)'},
       {'val': 'Top 1%', 'label': 'TAFE Grad of Year'},
     ];
 
     if (isMobile) {
       return Column(
-        children: metrics
-            .map(
-              (m) => Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                width: double.infinity,
-                child: _buildMetricCard(m['val']!, m['label']!, isStretched: false),
+        children: metrics.asMap().entries.map((entry) {
+          final index = entry.key;
+          final m = entry.value;
+          return ScrollReveal(
+            delay: Duration(milliseconds: index * 90),
+            beginOffset: const Offset(0, 0.24),
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              width: double.infinity,
+              child: _buildMetricCard(
+                context,
+                m['val']!,
+                m['label']!,
+                isStretched: false,
               ),
-            )
-            .toList(),
+            ),
+          );
+        }).toList(),
       );
     }
 
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: metrics
-            .map(
-              (m) => Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: _buildMetricCard(m['val']!, m['label']!, isStretched: true),
+        children: metrics.asMap().entries.map((entry) {
+          final index = entry.key;
+          final m = entry.value;
+          return Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: ScrollReveal(
+                delay: Duration(milliseconds: index * 90),
+                beginOffset: const Offset(0, 0.28),
+                child: _buildMetricCard(
+                  context,
+                  m['val']!,
+                  m['label']!,
+                  isStretched: true,
                 ),
               ),
-            )
-            .toList(),
+            ),
+          );
+        }).toList(),
       ),
     );
   }
 
-  Widget _buildMetricCard(String value, String label, {bool isStretched = false}) {
+  Widget _buildMetricCard(
+    BuildContext context,
+    String value,
+    String label, {
+    bool isStretched = false,
+  }) {
+    final colors = context.colors;
+
     return HoverCard(
       height: isStretched ? double.infinity : null,
       padding: const EdgeInsets.all(20),
@@ -412,7 +473,7 @@ class HomePage extends StatelessWidget {
             style: GoogleFonts.spaceGrotesk(
               fontSize: 26,
               fontWeight: FontWeight.bold,
-              color: AppColors.cyan,
+              color: colors.cyan,
             ),
           ),
           const SizedBox(height: 6),
@@ -420,7 +481,7 @@ class HomePage extends StatelessWidget {
             label,
             style: GoogleFonts.inter(
               fontSize: 13,
-              color: AppColors.textSecondary,
+              color: colors.textSecondary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -436,16 +497,24 @@ class HomePage extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeader(
-            badge: 'Technical Arsenal',
-            title: 'Core Technologies & Systems',
-            subtitle:
-                'A versatile full-stack toolkit proven in high-stakes production environments across banking, health management, and multi-tenant platforms.',
+          const ScrollReveal(
+            child: SectionHeader(
+              badge: 'Technical Arsenal',
+              title: 'Core Technologies & Systems',
+              subtitle:
+                  'A versatile full-stack toolkit proven in high-stakes production environments across banking, health management, and multi-tenant platforms.',
+            ),
           ),
-          ...PortfolioData.skillGroups.map((group) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 24),
-              child: _buildTechGroupCard(group, isStretched: false),
+          ...PortfolioData.skillGroups.asMap().entries.map((entry) {
+            final index = entry.key;
+            final group = entry.value;
+            return ScrollReveal(
+              delay: Duration(milliseconds: index * 90),
+              beginOffset: const Offset(0, 0.14),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: _buildTechGroupCard(context, group, isStretched: false),
+              ),
             );
           }),
         ],
@@ -465,11 +534,20 @@ class HomePage extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: _buildTechGroupCard(g1, isStretched: true)),
+                Expanded(
+                  child: ScrollReveal(
+                    beginOffset: const Offset(-0.14, 0.14),
+                    child: _buildTechGroupCard(context, g1, isStretched: true),
+                  ),
+                ),
                 const SizedBox(width: 24),
                 Expanded(
                   child: g2 != null
-                      ? _buildTechGroupCard(g2, isStretched: true)
+                      ? ScrollReveal(
+                          delay: const Duration(milliseconds: 120),
+                          beginOffset: const Offset(0.14, 0.14),
+                          child: _buildTechGroupCard(context, g2, isStretched: true),
+                        )
                       : const SizedBox(),
                 ),
               ],
@@ -482,18 +560,26 @@ class HomePage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionHeader(
-          badge: 'Technical Arsenal',
-          title: 'Core Technologies & Systems',
-          subtitle:
-              'A versatile full-stack toolkit proven in high-stakes production environments across banking, health management, and multi-tenant platforms.',
+        const ScrollReveal(
+          child: SectionHeader(
+            badge: 'Technical Arsenal',
+            title: 'Core Technologies & Systems',
+            subtitle:
+                'A versatile full-stack toolkit proven in high-stakes production environments across banking, health management, and multi-tenant platforms.',
+          ),
         ),
         ...rows,
       ],
     );
   }
 
-  Widget _buildTechGroupCard(TechSkillGroup group, {required bool isStretched}) {
+  Widget _buildTechGroupCard(
+    BuildContext context,
+    TechSkillGroup group, {
+    required bool isStretched,
+  }) {
+    final colors = context.colors;
+
     final chips = Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -514,7 +600,7 @@ class HomePage extends StatelessWidget {
                 width: 6,
                 height: 18,
                 decoration: BoxDecoration(
-                  color: AppColors.cyan,
+                  color: colors.cyan,
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),
@@ -525,7 +611,7 @@ class HomePage extends StatelessWidget {
                   style: GoogleFonts.spaceGrotesk(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
+                    color: colors.textPrimary,
                   ),
                 ),
               ),
@@ -547,132 +633,142 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _buildFeaturedWork(BuildContext context) {
+    final colors = context.colors;
     final featured = PortfolioData.projects.take(2).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            const Expanded(
-              child: SectionHeader(
-                badge: 'Selected Work',
-                title: 'Featured Enterprise Projects',
-                subtitle:
-                    'Real-world platforms engineered with .NET, Angular, Azure, and Flutter.',
+        ScrollReveal(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              const Expanded(
+                child: SectionHeader(
+                  badge: 'Selected Work',
+                  title: 'Featured Enterprise Projects',
+                  subtitle:
+                      'Real-world platforms engineered with .NET, Angular, Azure, and Flutter.',
+                ),
               ),
-            ),
-            if (!ResponsiveLayout.isMobile(context))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 36),
-                child: TextButton.icon(
-                  onPressed: () => onNavigate(1),
-                  icon: const Icon(Icons.arrow_forward_rounded, size: 16),
-                  label: Text(
-                    'View All 9 Projects',
-                    style: GoogleFonts.spaceGrotesk(
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.cyan,
+              if (!ResponsiveLayout.isMobile(context))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 36),
+                  child: TextButton.icon(
+                    onPressed: () => onNavigate(1),
+                    icon: Icon(Icons.arrow_forward_rounded, size: 16, color: colors.cyan),
+                    label: Text(
+                      'View All 9 Projects',
+                      style: GoogleFonts.spaceGrotesk(
+                        fontWeight: FontWeight.bold,
+                        color: colors.cyan,
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
 
-        ...featured.map((project) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 24),
-            child: HoverCard(
-              padding: const EdgeInsets.all(28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 8,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.sky.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          project.client,
-                          style: GoogleFonts.firaCode(
-                            color: AppColors.sky,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
+        ...featured.asMap().entries.map((entry) {
+          final index = entry.key;
+          final project = entry.value;
+
+          return ScrollReveal(
+            delay: Duration(milliseconds: index * 110),
+            beginOffset: const Offset(0, 0.22),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 24),
+              child: HoverCard(
+                padding: const EdgeInsets.all(28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 8,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: colors.sky.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            project.client,
+                            style: GoogleFonts.firaCode(
+                              color: colors.sky,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: colors.indigo.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            project.category,
+                            style: GoogleFonts.firaCode(
+                              color: colors.indigo,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      project.title,
+                      style: GoogleFonts.spaceGrotesk(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: colors.textPrimary,
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.indigo.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          project.category,
-                          style: GoogleFonts.firaCode(
-                            color: AppColors.indigo,
-                            fontSize: 12,
-                          ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      project.description,
+                      style: GoogleFonts.inter(
+                        fontSize: 15,
+                        color: colors.textSecondary,
+                        height: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: project.allTech
+                          .map((tech) => TechChip(label: tech))
+                          .toList(),
+                    ),
+                    if (project.externalUrl != null) ...[
+                      const SizedBox(height: 20),
+                      InkWell(
+                        onTap: () => UrlHelper.openUrl(project.externalUrl!),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Visit Platform',
+                              style: GoogleFonts.spaceGrotesk(
+                                color: colors.cyan,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Icon(Icons.open_in_new_rounded, size: 14, color: colors.cyan),
+                          ],
                         ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    project.title,
-                    style: GoogleFonts.spaceGrotesk(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    project.description,
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      color: AppColors.textSecondary,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: project.allTech
-                        .map((tech) => TechChip(label: tech))
-                        .toList(),
-                  ),
-                  if (project.externalUrl != null) ...[
-                    const SizedBox(height: 20),
-                    InkWell(
-                      onTap: () => UrlHelper.openUrl(project.externalUrl!),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Visit Platform',
-                            style: GoogleFonts.spaceGrotesk(
-                              color: AppColors.cyan,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          const Icon(Icons.open_in_new_rounded, size: 14, color: AppColors.cyan),
-                        ],
-                      ),
-                    ),
                   ],
-                ],
+                ),
               ),
             ),
           );
@@ -682,8 +778,8 @@ class HomePage extends StatelessWidget {
           Center(
             child: OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.cyan,
-                side: const BorderSide(color: AppColors.cyan),
+                foregroundColor: colors.cyan,
+                side: BorderSide(color: colors.cyan),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
               ),
               onPressed: () => onNavigate(1),
@@ -699,66 +795,71 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _buildCallToAction(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(40),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.cyan.withValues(alpha: 0.05),
-            blurRadius: 40,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Text(
-            "Let's Build Something Exceptional Together",
-            textAlign: TextAlign.center,
-            style: GoogleFonts.spaceGrotesk(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+    final colors = context.colors;
+
+    return ScrollReveal(
+      beginOffset: const Offset(0, 0.22),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(40),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: colors.border),
+          boxShadow: [
+            BoxShadow(
+              color: colors.cyan.withValues(alpha: 0.06),
+              blurRadius: 40,
+              offset: const Offset(0, 10),
             ),
-          ),
-          const SizedBox(height: 12),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            child: Text(
-              "Whether you're looking for a dependable full-stack engineer to lead development, architect Azure pipelines, or optimize high-load web systems, I'd love to connect.",
+          ],
+        ),
+        child: Column(
+          children: [
+            Text(
+              "Let's Build Something Exceptional Together",
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 16,
-                color: AppColors.textSecondary,
-                height: 1.5,
-              ),
-            ),
-          ),
-          const SizedBox(height: 28),
-          ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.cyan,
-              foregroundColor: Colors.black,
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            onPressed: () => onNavigate(3),
-            icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
-            label: Text(
-              'Start a Conversation',
               style: GoogleFonts.spaceGrotesk(
-                fontSize: 15,
+                fontSize: 30,
                 fontWeight: FontWeight.bold,
+                color: colors.textPrimary,
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: Text(
+                "Whether you're looking for a dependable full-stack engineer to build software, architect Azure pipelines, or optimize high-load web systems, I'd love to connect.",
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  fontSize: 16,
+                  color: colors.textSecondary,
+                  height: 1.5,
+                ),
+              ),
+            ),
+            const SizedBox(height: 28),
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colors.cyan,
+                foregroundColor: colors.onPrimary,
+                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              onPressed: () => onNavigate(3),
+              icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+              label: Text(
+                'Start a Conversation',
+                style: GoogleFonts.spaceGrotesk(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

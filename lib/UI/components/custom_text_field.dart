@@ -24,6 +24,8 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,7 +33,7 @@ class CustomTextField extends StatelessWidget {
           Text(
             labelText!,
             style: GoogleFonts.inter(
-              color: AppColors.textPrimary,
+              color: colors.textPrimary,
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -44,35 +46,35 @@ class CustomTextField extends StatelessWidget {
           validator: validator,
           keyboardType: keyboardType,
           style: GoogleFonts.inter(
-            color: AppColors.textPrimary,
+            color: colors.textPrimary,
             fontSize: 15,
           ),
-          cursorColor: AppColors.cyan,
+          cursorColor: colors.cyan,
           decoration: InputDecoration(
             hintText: hintText,
             hintStyle: GoogleFonts.inter(
-              color: AppColors.textMuted,
+              color: colors.textMuted,
               fontSize: 14,
             ),
             prefixIcon: prefixIcon,
             filled: true,
-            fillColor: AppColors.surface,
+            fillColor: colors.surface,
             contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.border, width: 1),
+              borderSide: BorderSide(color: colors.border, width: 1),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.cyan, width: 1.5),
+              borderSide: BorderSide(color: colors.cyan, width: 1.5),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.rose, width: 1),
+              borderSide: BorderSide(color: colors.rose, width: 1),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.rose, width: 1.5),
+              borderSide: BorderSide(color: colors.rose, width: 1.5),
             ),
           ),
         ),

@@ -7,6 +7,7 @@ import '../../utils/url_helper.dart';
 import '../components/hover_card.dart';
 import '../components/max_width_container.dart';
 import '../components/responsive_layout.dart';
+import '../components/scroll_reveal.dart';
 import '../components/section_header.dart';
 import '../components/tech_chip.dart';
 
@@ -34,6 +35,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final filteredProjects = _selectedCategory == 'All'
         ? PortfolioData.projects
         : PortfolioData.projects
@@ -60,31 +62,39 @@ class _ProjectsPageState extends State<ProjectsPage> {
                   final isSelected = _selectedCategory == category;
                   return Padding(
                     padding: const EdgeInsets.only(right: 12.0, bottom: 8.0),
-                    child: ChoiceChip(
-                      label: Text(
-                        category,
-                        style: GoogleFonts.spaceGrotesk(
-                          color: isSelected ? Colors.black : AppColors.textSecondary,
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                          fontSize: 13,
+                    child: AnimatedScale(
+                      scale: isSelected ? 1.04 : 1.0,
+                      duration: const Duration(milliseconds: 180),
+                      curve: Curves.easeOutCubic,
+                      child: ChoiceChip(
+                        label: Text(
+                          category,
+                          style: GoogleFonts.spaceGrotesk(
+                            color: isSelected
+                                ? colors.onPrimary
+                                : colors.textSecondary,
+                            fontWeight:
+                                isSelected ? FontWeight.bold : FontWeight.w500,
+                            fontSize: 13,
+                          ),
                         ),
+                        selected: isSelected,
+                        selectedColor: colors.cyan,
+                        backgroundColor: colors.surface,
+                        showCheckmark: false,
+                        side: BorderSide(
+                          color: isSelected ? colors.cyan : colors.border,
+                          width: 1,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        onSelected: (selected) {
+                          if (selected) {
+                            setState(() => _selectedCategory = category);
+                          }
+                        },
                       ),
-                      selected: isSelected,
-                      selectedColor: AppColors.cyan,
-                      backgroundColor: AppColors.surface,
-                      showCheckmark: false,
-                      side: BorderSide(
-                        color: isSelected ? AppColors.cyan : AppColors.border,
-                        width: 1,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      onSelected: (selected) {
-                        if (selected) {
-                          setState(() => _selectedCategory = category);
-                        }
-                      },
                     ),
                   );
                 }).toList(),
@@ -93,54 +103,119 @@ class _ProjectsPageState extends State<ProjectsPage> {
 
             const SizedBox(height: 32),
 
-            // Projects Grid
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final isMobile = ResponsiveLayout.isMobile(context);
-
-                if (isMobile) {
-                  return Column(
-                    children: filteredProjects.map((project) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 24),
-                        child: _buildProjectCard(project, isStretched: false),
-                      );
-                    }).toList(),
-                  );
-                }
-
-                final rows = <Widget>[];
-                for (var i = 0; i < filteredProjects.length; i += 2) {
-                  final p1 = filteredProjects[i];
-                  final p2 = (i + 1 < filteredProjects.length)
-                      ? filteredProjects[i + 1]
-                      : null;
-
-                  rows.add(
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 24),
-                      child: IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: _buildProjectCard(p1, isStretched: true),
-                            ),
-                            const SizedBox(width: 24),
-                            Expanded(
-                              child: p2 != null
-                                  ? _buildProjectCard(p2, isStretched: true)
-                                  : const SizedBox(),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }
-
-                return Column(children: rows);
+            // Projects Grid with Filter Transition Animations
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 340),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              layoutBuilder: (currentChild, previousChildren) {
+                return Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    ...previousChildren,
+                    ?currentChild,
+                  ],
+                );
               },
+              transitionBuilder: (child, animation) {
+                final slide = Tween<Offset>(
+                  begin: const Offset(0, 0.04),
+                  end: Offset.zero,
+                ).animate(animation);
+
+                return FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: slide,
+                    child: child,
+                  ),
+                );
+              },
+              child: KeyedSubtree(
+                key: ValueKey<String>(_selectedCategory),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final isMobile = ResponsiveLayout.isMobile(context);
+
+                    if (isMobile) {
+                      return Column(
+                        children: filteredProjects.asMap().entries.map((entry) {
+                          final index = entry.key;
+                          final project = entry.value;
+                          return ScrollReveal(
+                            key: ValueKey<String>(
+                              '$_selectedCategory-${project.title}',
+                            ),
+                            delay: Duration(milliseconds: (index % 3) * 80),
+                            beginOffset: const Offset(0, 0.14),
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 24),
+                              child: _buildProjectCard(
+                                context,
+                                project,
+                                isStretched: false,
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      );
+                    }
+
+                    final rows = <Widget>[];
+                    for (var i = 0; i < filteredProjects.length; i += 2) {
+                      final p1 = filteredProjects[i];
+                      final p2 = (i + 1 < filteredProjects.length)
+                          ? filteredProjects[i + 1]
+                          : null;
+
+                      rows.add(
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 24),
+                          child: IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(
+                                  child: ScrollReveal(
+                                    key: ValueKey<String>(
+                                      '$_selectedCategory-${p1.title}',
+                                    ),
+                                    beginOffset: const Offset(-0.14, 0.14),
+                                    child: _buildProjectCard(
+                                      context,
+                                      p1,
+                                      isStretched: true,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 24),
+                                Expanded(
+                                  child: p2 != null
+                                      ? ScrollReveal(
+                                          key: ValueKey<String>(
+                                            '$_selectedCategory-${p2.title}',
+                                          ),
+                                          delay: const Duration(milliseconds: 120),
+                                          beginOffset: const Offset(0.14, 0.14),
+                                          child: _buildProjectCard(
+                                            context,
+                                            p2,
+                                            isStretched: true,
+                                          ),
+                                        )
+                                      : const SizedBox(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    return Column(children: rows);
+                  },
+                ),
+              ),
             ),
 
             const SizedBox(height: 60),
@@ -150,7 +225,13 @@ class _ProjectsPageState extends State<ProjectsPage> {
     );
   }
 
-  Widget _buildProjectCard(ProjectItem project, {bool isStretched = false}) {
+  Widget _buildProjectCard(
+    BuildContext context,
+    ProjectItem project, {
+    bool isStretched = false,
+  }) {
+    final colors = context.colors;
+
     return HoverCard(
       height: isStretched ? double.infinity : null,
       padding: const EdgeInsets.all(26),
@@ -165,13 +246,13 @@ class _ProjectsPageState extends State<ProjectsPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.cyan.withValues(alpha: 0.1),
+                  color: colors.cyan.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   project.client,
                   style: GoogleFonts.firaCode(
-                    color: AppColors.cyan,
+                    color: colors.cyan,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -180,13 +261,13 @@ class _ProjectsPageState extends State<ProjectsPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.sky.withValues(alpha: 0.1),
+                  color: colors.sky.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   project.category,
                   style: GoogleFonts.firaCode(
-                    color: AppColors.sky,
+                    color: colors.sky,
                     fontSize: 11,
                   ),
                 ),
@@ -202,7 +283,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
             style: GoogleFonts.spaceGrotesk(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+              color: colors.textPrimary,
             ),
           ),
 
@@ -213,7 +294,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
             project.description,
             style: GoogleFonts.inter(
               fontSize: 14,
-              color: AppColors.textSecondary,
+              color: colors.textSecondary,
               height: 1.5,
             ),
           ),
@@ -226,7 +307,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
             style: GoogleFonts.firaCode(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: AppColors.textMuted,
+              color: colors.textMuted,
               letterSpacing: 0.5,
             ),
           ),
@@ -237,12 +318,12 @@ class _ProjectsPageState extends State<ProjectsPage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(top: 4, right: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, right: 8),
                     child: Icon(
                       Icons.check_circle_outline_rounded,
                       size: 14,
-                      color: AppColors.emerald,
+                      color: colors.emerald,
                     ),
                   ),
                   Expanded(
@@ -250,7 +331,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
                       milestone,
                       style: GoogleFonts.inter(
                         fontSize: 13,
-                        color: AppColors.textSecondary,
+                        color: colors.textSecondary,
                         height: 1.4,
                       ),
                     ),
@@ -262,7 +343,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
 
           if (isStretched) const Spacer(),
           const SizedBox(height: 18),
-          const Divider(color: AppColors.border, height: 1),
+          Divider(color: colors.border, height: 1),
           const SizedBox(height: 16),
 
           // Tech Stack Chips
@@ -285,16 +366,16 @@ class _ProjectsPageState extends State<ProjectsPage> {
                   Text(
                     'Visit Live Platform',
                     style: GoogleFonts.spaceGrotesk(
-                      color: AppColors.cyan,
+                      color: colors.cyan,
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                     ),
                   ),
                   const SizedBox(width: 6),
-                  const Icon(
+                  Icon(
                     Icons.open_in_new_rounded,
                     size: 14,
-                    color: AppColors.cyan,
+                    color: colors.cyan,
                   ),
                 ],
               ),

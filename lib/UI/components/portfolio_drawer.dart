@@ -5,21 +5,28 @@ import '../../data/portfolio_data.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/url_helper.dart';
 import 'status_badge.dart';
+import 'theme_toggle_switch.dart';
 
 class PortfolioDrawer extends StatelessWidget {
   final int selectedIndex;
   final Function(int) onTabSelected;
+  final bool isDarkMode;
+  final ValueChanged<bool> onThemeChanged;
 
   const PortfolioDrawer({
     super.key,
     required this.selectedIndex,
     required this.onTabSelected,
+    required this.isDarkMode,
+    required this.onThemeChanged,
   });
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Drawer(
-      backgroundColor: AppColors.surface,
+      backgroundColor: colors.surface,
       child: SafeArea(
         child: Column(
           children: [
@@ -42,7 +49,7 @@ class PortfolioDrawer extends StatelessWidget {
                               Text(
                                 '<',
                                 style: GoogleFonts.firaCode(
-                                  color: AppColors.cyan,
+                                  color: colors.cyan,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -50,7 +57,7 @@ class PortfolioDrawer extends StatelessWidget {
                               Text(
                                 'PhilHope',
                                 style: GoogleFonts.spaceGrotesk(
-                                  color: AppColors.textPrimary,
+                                  color: colors.textPrimary,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -58,7 +65,7 @@ class PortfolioDrawer extends StatelessWidget {
                               Text(
                                 '.dev />',
                                 style: GoogleFonts.firaCode(
-                                  color: AppColors.cyan,
+                                  color: colors.cyan,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -68,7 +75,7 @@ class PortfolioDrawer extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.close_rounded, color: AppColors.textSecondary),
+                        icon: Icon(Icons.close_rounded, color: colors.textSecondary),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ],
@@ -77,7 +84,7 @@ class PortfolioDrawer extends StatelessWidget {
                   Text(
                     PortfolioData.title,
                     style: GoogleFonts.inter(
-                      color: AppColors.cyan,
+                      color: colors.cyan,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -90,7 +97,7 @@ class PortfolioDrawer extends StatelessWidget {
               ),
             ),
 
-            const Divider(color: AppColors.border, height: 1),
+            Divider(color: colors.border, height: 1),
 
             // Navigation items
             Expanded(
@@ -137,7 +144,14 @@ class PortfolioDrawer extends StatelessWidget {
               ),
             ),
 
-            const Divider(color: AppColors.border, height: 1),
+            // Dark/Light Mode Toggle positioned just above the divider & social links
+            ThemeToggleSwitch(
+              isDarkMode: isDarkMode,
+              onChanged: onThemeChanged,
+              showLabel: true,
+            ),
+
+            Divider(color: colors.border, height: 1),
 
             // Footer Socials
             Padding(
@@ -146,15 +160,15 @@ class PortfolioDrawer extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   IconButton(
-                    icon: const FaIcon(FontAwesomeIcons.github, size: 20, color: AppColors.textSecondary),
+                    icon: FaIcon(FontAwesomeIcons.github, size: 20, color: colors.textSecondary),
                     onPressed: () => UrlHelper.openUrl(PortfolioData.github),
                   ),
                   IconButton(
-                    icon: const FaIcon(FontAwesomeIcons.linkedinIn, size: 20, color: AppColors.textSecondary),
+                    icon: FaIcon(FontAwesomeIcons.linkedinIn, size: 20, color: colors.textSecondary),
                     onPressed: () => UrlHelper.openUrl(PortfolioData.linkedin),
                   ),
                   IconButton(
-                    icon: const FaIcon(FontAwesomeIcons.solidEnvelope, size: 20, color: AppColors.textSecondary),
+                    icon: FaIcon(FontAwesomeIcons.solidEnvelope, size: 20, color: colors.textSecondary),
                     onPressed: () => UrlHelper.sendEmail(toEmail: PortfolioData.email),
                   ),
                 ],
@@ -182,13 +196,15 @@ class _DrawerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 4),
       decoration: BoxDecoration(
-        color: isSelected ? AppColors.cyan.withValues(alpha: 0.1) : Colors.transparent,
+        color: isSelected ? colors.cyan.withValues(alpha: 0.1) : Colors.transparent,
         borderRadius: BorderRadius.circular(10),
         border: isSelected
-            ? Border.all(color: AppColors.cyan.withValues(alpha: 0.3))
+            ? Border.all(color: colors.cyan.withValues(alpha: 0.3))
             : null,
       ),
       child: Material(
@@ -199,12 +215,12 @@ class _DrawerItem extends StatelessWidget {
           leading: FaIcon(
             icon,
             size: 18,
-            color: isSelected ? AppColors.cyan : AppColors.textSecondary,
+            color: isSelected ? colors.cyan : colors.textSecondary,
           ),
           title: Text(
             label,
             style: GoogleFonts.spaceGrotesk(
-              color: isSelected ? AppColors.cyan : AppColors.textPrimary,
+              color: isSelected ? colors.cyan : colors.textPrimary,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
               fontSize: 16,
             ),

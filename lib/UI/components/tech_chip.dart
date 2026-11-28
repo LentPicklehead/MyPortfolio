@@ -16,7 +16,8 @@ class TechChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chipColor = color ?? AppColors.cyan;
+    final colors = context.colors;
+    final chipColor = color ?? colors.cyan;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

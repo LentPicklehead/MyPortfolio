@@ -8,6 +8,7 @@ import '../../utils/url_helper.dart';
 import '../components/hover_card.dart';
 import '../components/max_width_container.dart';
 import '../components/responsive_layout.dart';
+import '../components/scroll_reveal.dart';
 import '../components/section_header.dart';
 
 class CVPage extends StatelessWidget {
@@ -53,14 +54,16 @@ class CVPage extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        const Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Expanded(
+            Expanded(
               child: SectionHeader(
                 badge: 'Career History',
                 title: 'Curriculum Vitae',
@@ -76,8 +79,8 @@ class CVPage extends StatelessWidget {
           children: [
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.cyan,
-                foregroundColor: Colors.black,
+                backgroundColor: colors.cyan,
+                foregroundColor: colors.onPrimary,
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
@@ -90,8 +93,8 @@ class CVPage extends StatelessWidget {
             ),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.textPrimary,
-                side: const BorderSide(color: AppColors.borderLight),
+                foregroundColor: colors.textPrimary,
+                side: BorderSide(color: colors.borderLight),
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
@@ -112,76 +115,84 @@ class CVPage extends StatelessWidget {
   }
 
   Widget _buildAboutSection(BuildContext context) {
-    return HoverCard(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.cyan.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
+    final colors = context.colors;
+
+    return ScrollReveal(
+      beginOffset: const Offset(0, 0.14),
+      child: HoverCard(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: colors.cyan.withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.person_outline_rounded, color: colors.cyan, size: 20),
                 ),
-                child: const Icon(Icons.person_outline_rounded, color: AppColors.cyan, size: 20),
-              ),
-              const SizedBox(width: 14),
-              Flexible(
-                child: Text(
-                  'About Phil Hope',
-                  style: GoogleFonts.spaceGrotesk(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
+                const SizedBox(width: 14),
+                Flexible(
+                  child: Text(
+                    'About Phil Hope',
+                    style: GoogleFonts.spaceGrotesk(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: colors.textPrimary,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Text(
-            PortfolioData.aboutMeFull,
-            style: GoogleFonts.inter(
-              fontSize: 15,
-              color: AppColors.textSecondary,
-              height: 1.7,
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 20),
+            Text(
+              PortfolioData.aboutMeFull,
+              style: GoogleFonts.inter(
+                fontSize: 15,
+                color: colors.textSecondary,
+                height: 1.7,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildExperienceSection(BuildContext context) {
+    final colors = context.colors;
     final isMobile = ResponsiveLayout.isMobile(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.sky.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+        ScrollReveal(
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colors.sky.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(Icons.work_outline_rounded, color: colors.sky, size: 20),
               ),
-              child: const Icon(Icons.work_outline_rounded, color: AppColors.sky, size: 20),
-            ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Text(
-                'Work Experience',
-                style: GoogleFonts.spaceGrotesk(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+              const SizedBox(width: 12),
+              Flexible(
+                child: Text(
+                  'Work Experience',
+                  style: GoogleFonts.spaceGrotesk(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                    color: colors.textPrimary,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 28),
 
@@ -202,11 +213,11 @@ class CVPage extends StatelessWidget {
                       height: 16,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.cyan,
-                        border: Border.all(color: AppColors.background, width: 3),
+                        color: colors.cyan,
+                        border: Border.all(color: colors.background, width: 3),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.cyan.withValues(alpha: 0.5),
+                            color: colors.cyan.withValues(alpha: 0.5),
                             blurRadius: 8,
                           ),
                         ],
@@ -216,330 +227,345 @@ class CVPage extends StatelessWidget {
                       Expanded(
                         child: Container(
                           width: 2,
-                          color: AppColors.border,
+                          color: colors.border,
                         ),
                       ),
                   ],
                 ),
                 const SizedBox(width: 20),
 
-                // Card Content
+                // Card Content with Scroll Slide-In
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(bottom: isLast ? 0 : 24),
-                    child: HoverCard(
-                      padding: EdgeInsets.all(isMobile ? 20 : 26),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          if (isMobile) ...[
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: AppColors.border),
-                              ),
-                              child: Text(
-                                exp.period,
-                                style: GoogleFonts.firaCode(
-                                  fontSize: 12,
-                                  color: AppColors.textSecondary,
-                                  fontWeight: FontWeight.w500,
+                    child: ScrollReveal(
+                      beginOffset: isMobile
+                          ? const Offset(0, 0.22)
+                          : const Offset(0.14, 0.04),
+                      child: HoverCard(
+                        padding: EdgeInsets.all(isMobile ? 20 : 26),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (isMobile) ...[
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: colors.surface,
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(color: colors.border),
+                                ),
+                                child: Text(
+                                  exp.period,
+                                  style: GoogleFonts.firaCode(
+                                    fontSize: 12,
+                                    color: colors.textSecondary,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              exp.role,
-                              style: GoogleFonts.spaceGrotesk(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.textPrimary,
+                              const SizedBox(height: 10),
+                              Text(
+                                exp.role,
+                                style: GoogleFonts.spaceGrotesk(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: colors.textPrimary,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 4),
+                              const SizedBox(height: 4),
+                              Text(
+                                exp.company,
+                                style: GoogleFonts.inter(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.cyan,
+                                ),
+                              ),
+                            ] else
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          exp.role,
+                                          style: GoogleFonts.spaceGrotesk(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color: colors.textPrimary,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          exp.company,
+                                          style: GoogleFonts.inter(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w600,
+                                            color: colors.cyan,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: colors.surface,
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(color: colors.border),
+                                    ),
+                                    child: Text(
+                                      exp.period,
+                                      style: GoogleFonts.firaCode(
+                                        fontSize: 12,
+                                        color: colors.textSecondary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            const SizedBox(height: 14),
                             Text(
-                              exp.company,
+                              exp.summary,
                               style: GoogleFonts.inter(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.cyan,
+                                fontSize: 14,
+                                color: colors.textSecondary,
+                                height: 1.5,
                               ),
                             ),
-                          ] else
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        exp.role,
-                                        style: GoogleFonts.spaceGrotesk(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                          color: AppColors.textPrimary,
-                                        ),
+                            const SizedBox(height: 16),
+                            ...exp.achievements.map((item) {
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 6, right: 8),
+                                      child: Icon(
+                                        Icons.arrow_right_rounded,
+                                        size: 16,
+                                        color: colors.cyan,
                                       ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        exp.company,
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        item,
                                         style: GoogleFonts.inter(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.cyan,
+                                          fontSize: 13,
+                                          color: colors.textSecondary,
+                                          height: 1.5,
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: 16),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.surface,
-                                    borderRadius: BorderRadius.circular(6),
-                                    border: Border.all(color: AppColors.border),
-                                  ),
-                                  child: Text(
-                                    exp.period,
-                                    style: GoogleFonts.firaCode(
-                                      fontSize: 12,
-                                      color: AppColors.textSecondary,
-                                      fontWeight: FontWeight.w500,
                                     ),
-                                  ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                        const SizedBox(height: 14),
-                        Text(
-                          exp.summary,
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: AppColors.textSecondary,
-                            height: 1.5,
-                          ),
+                              );
+                            }),
+                          ],
                         ),
-                        const SizedBox(height: 16),
-                        ...exp.achievements.map((item) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Padding(
-                                  padding: EdgeInsets.only(top: 6, right: 8),
-                                  child: Icon(
-                                    Icons.arrow_right_rounded,
-                                    size: 16,
-                                    color: AppColors.cyan,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    item,
-                                    style: GoogleFonts.inter(
-                                      fontSize: 13,
-                                      color: AppColors.textSecondary,
-                                      height: 1.5,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        }),
-                      ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      }),
+              ],
+            ),
+          );
+        }),
       ],
     );
   }
 
   Widget _buildEducationSection(BuildContext context) {
+    final colors = context.colors;
     final isMobile = ResponsiveLayout.isMobile(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.emerald.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+        ScrollReveal(
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colors.emerald.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(Icons.school_outlined, color: colors.emerald, size: 20),
               ),
-              child: const Icon(Icons.school_outlined, color: AppColors.emerald, size: 20),
-            ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Text(
-                'Education & Credentials',
-                style: GoogleFonts.spaceGrotesk(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+              const SizedBox(width: 12),
+              Flexible(
+                child: Text(
+                  'Education & Credentials',
+                  style: GoogleFonts.spaceGrotesk(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                    color: colors.textPrimary,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 24),
-        ...PortfolioData.education.map((edu) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: HoverCard(
-              borderColor: AppColors.emerald,
-              padding: EdgeInsets.all(isMobile ? 20 : 26),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (isMobile) ...[
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.emerald.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            edu.highlight,
-                            style: GoogleFonts.firaCode(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.emerald,
+        ...PortfolioData.education.asMap().entries.map((entry) {
+          final index = entry.key;
+          final edu = entry.value;
+
+          return ScrollReveal(
+            delay: Duration(milliseconds: index * 90),
+            beginOffset: const Offset(0, 0.14),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: HoverCard(
+                borderColor: colors.emerald,
+                padding: EdgeInsets.all(isMobile ? 20 : 26),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (isMobile) ...[
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: colors.emerald.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              edu.highlight,
+                              style: GoogleFonts.firaCode(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: colors.emerald,
+                              ),
                             ),
                           ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: Text(
-                            edu.period,
-                            style: GoogleFonts.firaCode(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                              fontWeight: FontWeight.w500,
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: colors.surface,
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(color: colors.border),
+                            ),
+                            child: Text(
+                              edu.period,
+                              style: GoogleFonts.firaCode(
+                                fontSize: 12,
+                                color: colors.textSecondary,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        edu.degree,
+                        style: GoogleFonts.spaceGrotesk(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: colors.textPrimary,
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      edu.degree,
-                      style: GoogleFonts.spaceGrotesk(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary,
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      edu.institution,
-                      style: GoogleFonts.inter(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.emerald,
+                      const SizedBox(height: 4),
+                      Text(
+                        edu.institution,
+                        style: GoogleFonts.inter(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: colors.emerald,
+                        ),
                       ),
-                    ),
-                  ] else
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                    ] else
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  edu.degree,
+                                  style: GoogleFonts.spaceGrotesk(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                    color: colors.textPrimary,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  edu.institution,
+                                  style: GoogleFonts.inter(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: colors.emerald,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
                             children: [
-                              Text(
-                                edu.degree,
-                                style: GoogleFonts.spaceGrotesk(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.textPrimary,
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: colors.emerald.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  edu.highlight,
+                                  style: GoogleFonts.firaCode(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                    color: colors.emerald,
+                                  ),
                                 ),
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                edu.institution,
-                                style: GoogleFonts.inter(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.emerald,
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: colors.surface,
+                                  borderRadius: BorderRadius.circular(6),
+                                  border: Border.all(color: colors.border),
+                                ),
+                                child: Text(
+                                  edu.period,
+                                  style: GoogleFonts.firaCode(
+                                    fontSize: 12,
+                                    color: colors.textSecondary,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        const SizedBox(width: 16),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 6,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: AppColors.emerald.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                edu.highlight,
-                                style: GoogleFonts.firaCode(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.emerald,
-                                ),
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: AppColors.border),
-                              ),
-                              child: Text(
-                                edu.period,
-                                style: GoogleFonts.firaCode(
-                                  fontSize: 12,
-                                  color: AppColors.textSecondary,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                        ],
+                      ),
+                    const SizedBox(height: 12),
+                    Text(
+                      edu.details,
+                      style: GoogleFonts.inter(
+                        fontSize: 14,
+                        color: colors.textSecondary,
+                        height: 1.5,
+                      ),
                     ),
-                  const SizedBox(height: 12),
-                  Text(
-                    edu.details,
-                    style: GoogleFonts.inter(
-                      fontSize: 14,
-                      color: AppColors.textSecondary,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );
@@ -549,31 +575,35 @@ class CVPage extends StatelessWidget {
   }
 
   Widget _buildEndorsementsSection(BuildContext context) {
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.amber.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+        ScrollReveal(
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colors.amber.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(Icons.format_quote_rounded, color: colors.amber, size: 20),
               ),
-              child: const Icon(Icons.format_quote_rounded, color: AppColors.amber, size: 20),
-            ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Text(
-                'Peer Recommendations',
-                style: GoogleFonts.spaceGrotesk(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+              const SizedBox(width: 12),
+              Flexible(
+                child: Text(
+                  'Peer Recommendations',
+                  style: GoogleFonts.spaceGrotesk(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                    color: colors.textPrimary,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 24),
         LayoutBuilder(
@@ -582,10 +612,16 @@ class CVPage extends StatelessWidget {
 
             if (isMobile) {
               return Column(
-                children: PortfolioData.testimonials.map((item) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    child: _buildTestimonialCard(item, isStretched: false),
+                children: PortfolioData.testimonials.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final item = entry.value;
+                  return ScrollReveal(
+                    delay: Duration(milliseconds: index * 100),
+                    beginOffset: const Offset(0, 0.14),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 24),
+                      child: _buildTestimonialCard(context, item, isStretched: false),
+                    ),
                   );
                 }).toList(),
               );
@@ -596,11 +632,26 @@ class CVPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(
-                    child: _buildTestimonialCard(PortfolioData.testimonials[0], isStretched: true),
+                    child: ScrollReveal(
+                      beginOffset: const Offset(-0.14, 0.14),
+                      child: _buildTestimonialCard(
+                        context,
+                        PortfolioData.testimonials[0],
+                        isStretched: true,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 24),
                   Expanded(
-                    child: _buildTestimonialCard(PortfolioData.testimonials[1], isStretched: true),
+                    child: ScrollReveal(
+                      delay: const Duration(milliseconds: 120),
+                      beginOffset: const Offset(0.14, 0.14),
+                      child: _buildTestimonialCard(
+                        context,
+                        PortfolioData.testimonials[1],
+                        isStretched: true,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -611,17 +662,23 @@ class CVPage extends StatelessWidget {
     );
   }
 
-  Widget _buildTestimonialCard(TestimonialItem item, {bool isStretched = false}) {
+  Widget _buildTestimonialCard(
+    BuildContext context,
+    TestimonialItem item, {
+    bool isStretched = false,
+  }) {
+    final colors = context.colors;
+
     return HoverCard(
       height: isStretched ? double.infinity : null,
-      borderColor: AppColors.amber,
+      borderColor: colors.amber,
       padding: const EdgeInsets.all(26),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
+          Icon(
             Icons.format_quote_rounded,
-            color: AppColors.amber,
+            color: colors.amber,
             size: 28,
           ),
           const SizedBox(height: 12),
@@ -630,27 +687,27 @@ class CVPage extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 14,
               fontStyle: FontStyle.italic,
-              color: AppColors.textPrimary,
+              color: colors.textPrimary,
               height: 1.6,
             ),
           ),
           if (isStretched) const Spacer(),
           const SizedBox(height: 20),
-          const Divider(color: AppColors.border, height: 1),
+          Divider(color: colors.border, height: 1),
           const SizedBox(height: 14),
           Text(
             item.author,
             style: GoogleFonts.spaceGrotesk(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+              color: colors.textPrimary,
             ),
           ),
           Text(
             item.role,
             style: GoogleFonts.inter(
               fontSize: 12,
-              color: AppColors.textMuted,
+              color: colors.textMuted,
             ),
           ),
         ],

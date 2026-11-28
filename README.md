@@ -1,6 +1,6 @@
-# ⚡ Modern Full-Stack Developer Portfolio By Phil Hope
+# ⚡ Phil Hope's Portfolio
 
-A sleek, responsive, cyberpunk-inspired developer portfolio web application built with **Flutter for Web** and backed by **Google Firebase** (Authentication & Cloud Firestore). Designed to showcase full-stack projects, career experience, interactive technical skills, and client recommendations with high aesthetic polish and smooth animations.
+A sleek, responsive, cyberpunk-inspired developer portfolio web application built with **Flutter for Web** and backed by **Google Firebase** (Authentication & Cloud Firestore). Designed to showcase my full-stack projects, career experiences, technical skills, and client recommendations with high aesthetic polish and smooth animations.
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
@@ -11,13 +11,14 @@ A sleek, responsive, cyberpunk-inspired developer portfolio web application buil
 
 ## ✨ Features
 
-- 🖥️ **Terminal-Inspired Cyberpunk Aesthetic**: Modern dark mode canvas (`#0A0D14`) with glassmorphism navigation, neon status badges, interactive hover effects, and terminal command card styling.
-- 📱 **Adaptive & Mobile Responsive**: Tailored layouts across Mobile, Tablet / iPad (768px portrait), and Desktop viewports, including an adaptive drawer menu and dynamic card heights.
-- ⚡ **Zero-Flicker Cold Load**: Custom embedded HTML/CSS splash screen in `web/index.html` with animated neon progress bars so visitors never see a blank white screen while the Flutter Web engine initializes.
-- 💼 **Curriculum Vitae & Career Timeline**: Dynamic timeline connector lines, categorized skills, credential badges, and peer recommendations.
-- 🚀 **Projects Showcase**: Interactive production project cards with client details, milestone metrics, tech stack tags, and direct live links.
-- 📬 **Live Firestore Contact Form**: Functional contact form powered by Firebase Cloud Firestore and Anonymous Authentication with backend security validation rules.
-- 🧪 **Comprehensive Widget Testing**: Integrated test suite verifying desktop, tablet, and mobile responsiveness with 0 static analysis issues.
+- **Terminal-Inspired Cyberpunk Aesthetic**: Modern dark mode canvas (`#0A0D14`) with glassmorphism navigation, neon status badges, interactive hover effects, and terminal command card styling.
+- **Adaptive & Mobile Responsive**: Tailored layouts across Mobile, Tablet / iPad (768px portrait), and Desktop viewports, including an adaptive drawer menu and dynamic card heights.
+- **Zero-Flicker Cold Load**: Custom embedded HTML/CSS splash screen in `web/index.html` with animated neon progress bars so visitors never see a blank white screen while the Flutter Web engine initializes.
+- **Curriculum Vitae & Career Timeline**: Dynamic timeline connector lines, categorized skills, credential badges, and peer recommendations.
+- **Projects Showcase**: Interactive production project cards with client details, milestone metrics, tech stack tags, and direct live links.
+- **Live Firestore Contact Form**: Functional contact form powered by Firebase Cloud Firestore and Anonymous Authentication with backend security validation rules.
+- **Google Analytics**: View and monitor how many visitors you have had.
+- **Comprehensive Widget Testing**: Integrated test suite verifying desktop, tablet, and mobile responsiveness with 0 static analysis issues.
 
 ---
 
@@ -66,7 +67,8 @@ flutter run -d chrome
 
 ## 🎨 Adapting This Portfolio for Your Own Use
 
-This codebase was engineered to be completely modular. You can easily adapt it into your own developer portfolio by following these steps:
+This codebase was engineered to be completely modular.
+You can easily adapt it into your own developer portfolio by following these steps:
 
 ### Step 1: Update Your Personal Information & Data
 
@@ -89,10 +91,11 @@ class PortfolioData {
   // Customise your bio, skills, work history, projects, and testimonials here!
 }
 ```
+There are a few  places where the data is hard coded into the UI but can be found updated easily.
 
 ### Step 2: Customize Colors & Branding
 
-- **Theme Palette**: Edit **[`lib/theme/app_colors.dart`](lib/theme/app_colors.dart)** to tweak the accent colors (e.g., cyan, emerald, amber, sky, violet) and background gradients.
+- **Theme Palette**: Colour theme can be edited in **[`lib/theme/app_colors.dart`](lib/theme/app_colors.dart)**.
 - **App Title & Splash Screen**: Update **[`web/index.html`](web/index.html)**:
   - Change the `<title>` tag.
   - Customize the logo and status message in the `#app-loader` HTML markup.
@@ -180,7 +183,7 @@ my_portfolio/
 │   │   ├── components/       # Reusable UI widgets (FrostedNavBar, HoverCard, StatusBadge, etc.)
 │   │   └── pages/            # View pages (HomePage, ProjectsPage, CvPage, ContactPage)
 │   ├── data/                 # Centralized portfolio data (portfolio_data.dart)
-│   ├── services/             # Firebase Auth & Cloud Firestore services
+│   ├── services/             # Firebase Auth, Cloud Firestore, Google Analytics services
 │   ├── theme/                # Global styling, color constants, and responsive breakpoints
 │   ├── utils/                # Helper utilities (URL launcher, email intent)
 │   ├── firebase_options.dart # Firebase client credentials (web)
@@ -196,4 +199,4 @@ my_portfolio/
 ## 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
-Feel free to fork, customize, and make it your own!
+Feel free to fork, customize, and make it your own! Just please make sure to only display your information and remove mine before doing so.

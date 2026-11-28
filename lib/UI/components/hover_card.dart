@@ -30,7 +30,9 @@ class _HoverCardState extends State<HoverCard> {
 
   @override
   Widget build(BuildContext context) {
-    final activeBorderColor = widget.borderColor ?? AppColors.cyan;
+    final colors = context.colors;
+    final isDark = context.isDarkMode;
+    final activeBorderColor = widget.borderColor ?? colors.cyan;
 
     return MouseRegion(
       cursor: widget.onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
@@ -47,31 +49,31 @@ class _HoverCardState extends State<HoverCard> {
           transform: Matrix4.translationValues(0.0, _isHovered ? -4.0 : 0.0, 0.0),
           decoration: BoxDecoration(
             color: widget.backgroundColor ??
-                (_isHovered ? AppColors.cardHover : AppColors.card),
+                (_isHovered ? colors.cardHover : colors.card),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: _isHovered
                   ? activeBorderColor.withValues(alpha: 0.6)
-                  : AppColors.border,
+                  : colors.border,
               width: 1,
             ),
             boxShadow: _isHovered
                 ? [
                     BoxShadow(
-                      color: activeBorderColor.withValues(alpha: 0.12),
+                      color: activeBorderColor.withValues(alpha: isDark ? 0.14 : 0.16),
                       blurRadius: 24,
                       offset: const Offset(0, 12),
                     ),
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.4),
+                      color: colors.shadow.withValues(alpha: isDark ? 0.4 : 0.09),
                       blurRadius: 16,
                       offset: const Offset(0, 8),
                     )
                   ]
                 : [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.2),
-                      blurRadius: 8,
+                      color: colors.shadow.withValues(alpha: isDark ? 0.2 : 0.05),
+                      blurRadius: 10,
                       offset: const Offset(0, 4),
                     )
                   ],
