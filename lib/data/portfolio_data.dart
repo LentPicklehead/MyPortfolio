@@ -93,11 +93,11 @@ class PortfolioData {
   static const String website = 'https://philhope.dev';
 
   static const String heroBio =
-      "Hi! I'm Phil Hope, a Brisbane-based Full Stack Developer who loves turning messy, real-world problems into smooth web and mobile apps. Before diving deep into the software world, I spent 8 years working diagnosing and repairing hardware systems, which means I care just as much about what’s happening under the hood as I do about the pixels on the screen. Whether I’m building backends in .NET and Azure or crafting interfaces with Flutter, Angular, and React, I’m all about building things that are fast, scalable, and genuinely enjoyable to use";
+      "I’m Phil Hope—a Brisbane Full Stack Developer who builds things that work hard and scale easily. After spending 8 years troubleshooting and repairing hardware systems, I swapped my soldering iron for .NET, Flutter, React, Angular, and Azure to craft web and mobile apps that tackle real-world problems.";
 
   static const String aboutMeFull =
-      "My path into technology started with a screwdriver and a multimeter. For 8 years, I worked as a hardware technician diagnosing faults, repairing motherboards, and trouble-shooting complex electronics. Inventively, that love for getting tinkering and problem solving led me drew me into software engineering, where I bring that same analytical curiosity to building complete, end-to-end full stack applications.\n\n"
-      "Fast-forward to today, and I’ve helped build everything from mission-critical web platforms and banking-grade authentication systems to automated Azure CI/CD pipelines and cross-platform Flutter apps. When my laptop closes, I’m a lucky husband and proud dad. To mix it up, I am usually found out on a hiking trail or camping in the Australian outdoors, gaming, or pushing my PC to the brink while running the latest LLM's locally.";
+      "My path into technology started with a screwdriver and a multimeter. For 8 years, I worked as a hardware technician diagnosing faults, repairing motherboards, and trouble-shooting complex electronics. Inevitably, that love for tinkering and problem solving lured me into software engineering, where I bring that same analytical curiosity to building complete end-to-end full stack applications.\n\n"
+      "Fast-forward to today, and I’ve helped build everything from mission-critical web platforms and banking-grade authentication systems to automated Azure CI/CD pipelines and cross-platform Flutter apps. When my laptop closes, I’m a lucky husband and a proud dad. To mix it up, I am usually out hiking or camping, gaming, or pushing my PC to the brink while running the latest LLM's locally.";
 
   static const List<TechSkillGroup> skillGroups = [
     TechSkillGroup(
