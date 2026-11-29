@@ -670,45 +670,57 @@ class CVPage extends StatelessWidget {
     final colors = context.colors;
 
     return HoverCard(
-      height: isStretched ? double.infinity : null,
       borderColor: colors.amber,
       padding: const EdgeInsets.all(26),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: isStretched
+            ? MainAxisAlignment.spaceBetween
+            : MainAxisAlignment.start,
+        mainAxisSize: isStretched ? MainAxisSize.max : MainAxisSize.min,
         children: [
-          Icon(
-            Icons.format_quote_rounded,
-            color: colors.amber,
-            size: 28,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.format_quote_rounded,
+                color: colors.amber,
+                size: 28,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '"${item.quote}"',
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontStyle: FontStyle.italic,
+                  color: colors.textPrimary,
+                  height: 1.6,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            '"${item.quote}"',
-            style: GoogleFonts.inter(
-              fontSize: 14,
-              fontStyle: FontStyle.italic,
-              color: colors.textPrimary,
-              height: 1.6,
-            ),
-          ),
-          if (isStretched) const Spacer(),
-          const SizedBox(height: 20),
-          Divider(color: colors.border, height: 1),
-          const SizedBox(height: 14),
-          Text(
-            item.author,
-            style: GoogleFonts.spaceGrotesk(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              color: colors.textPrimary,
-            ),
-          ),
-          Text(
-            item.role,
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              color: colors.textMuted,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+              Divider(color: colors.border, height: 1),
+              const SizedBox(height: 14),
+              Text(
+                item.author,
+                style: GoogleFonts.spaceGrotesk(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: colors.textPrimary,
+                ),
+              ),
+              Text(
+                item.role,
+                style: GoogleFonts.inter(
+                  fontSize: 12,
+                  color: colors.textMuted,
+                ),
+              ),
+            ],
           ),
         ],
       ),

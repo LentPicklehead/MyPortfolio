@@ -75,8 +75,8 @@ class AppColorPalette extends ThemeExtension<AppColorPalette> {
   static const AppColorPalette light = AppColorPalette(
     background: Color(0xFFF5F7FB),
     surface: Color(0xFFEAF0F7),
-    card: Color(0xFFFFFFFF),
-    cardHover: Color(0xFFF8FAFC),
+    card: Color(0xFFE1E1E1),
+    cardHover: Color(0xFFD5D5D5),
     cyan: Color(0xFF0891B2),
     sky: Color(0xFF0284C7),
     emerald: Color(0xFF059669),

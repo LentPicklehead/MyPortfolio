@@ -681,6 +681,7 @@ class HomePage extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 24),
               child: HoverCard(
+                width: double.infinity,
                 padding: const EdgeInsets.all(28),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

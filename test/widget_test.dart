@@ -186,10 +186,29 @@ void main() {
 
     expect(find.text('Light Mode'), findsOneWidget);
 
-    // Navigate to Projects and tap a filter chip
+    // Navigate to Projects and allow post-frame scroll metrics + AnimatedSize to settle
     await tester.tap(find.text('Projects'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Verify mobile category filter scroll arrows appear/disappear as expected
+    expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_left_rounded), findsNothing);
+
+    // Tap right arrow to scroll categories right -> left arrow should now appear
+    await tester.tap(find.byIcon(Icons.chevron_right_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.byIcon(Icons.chevron_left_rounded), findsOneWidget);
+
+    // Scroll back left so 'Full Stack' chip is visible, then tap it
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.byIcon(Icons.chevron_left_rounded), findsNothing);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Full Stack'));
     await tester.pump();

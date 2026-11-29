@@ -17,7 +17,7 @@ class ScrollReveal extends StatefulWidget {
   const ScrollReveal({
     super.key,
     required this.child,
-    this.duration = const Duration(milliseconds: 720),
+    this.duration = const Duration(milliseconds: 1000),
     this.delay = Duration.zero,
     this.beginOffset = const Offset(0, 0.24),
     this.curve = Curves.easeOutCubic,

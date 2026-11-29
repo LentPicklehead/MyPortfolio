@@ -93,11 +93,12 @@ class PortfolioData {
   static const String website = 'https://philhope.dev';
 
   static const String heroBio =
-      "I’m Phil Hope—a Brisbane Full Stack Developer who builds things that work hard and scale easily. After spending 8 years troubleshooting and repairing hardware systems, I swapped my soldering iron for .NET, Flutter, React, Angular, and Azure to craft web and mobile apps that tackle real-world problems.";
+      'Based in Brisbane, I build reliable web and mobile software across .NET, Angular, React, Flutter, and Azure. Before moving into software development, I spent eight years on the repair bench diagnosing faults down to the circuit board, and that habit of patient, methodical problem-solving still shapes every system I write today.';
 
   static const String aboutMeFull =
-      "My path into technology started with a screwdriver and a multimeter. For 8 years, I worked as a hardware technician diagnosing faults, repairing motherboards, and trouble-shooting complex electronics. Inevitably, that love for tinkering and problem solving lured me into software engineering, where I bring that same analytical curiosity to building complete end-to-end full stack applications.\n\n"
-      "Fast-forward to today, and I’ve helped build everything from mission-critical web platforms and banking-grade authentication systems to automated Azure CI/CD pipelines and cross-platform Flutter apps. When my laptop closes, I’m a lucky husband and a proud dad. To mix it up, I am usually out hiking or camping, gaming, or pushing my PC to the brink while running the latest LLM's locally.";
+      'My career in technology started at a repair bench with a multimeter and a soldering iron. For eight years I worked as a hardware technician, tracking down board-level faults and repairing consumer electronics at high volume. Spending every day isolating why something failed gave me a calm, methodical approach to debugging, and eventually led me from fixing hardware to building software from the ground up.\n\n'
+      'Since moving into software development in 2020, I have worked across fintech, healthcare, workforce management, and commercial web platforms. That work has ranged from migrating financial CRM systems into Azure and building multi-factor authentication flows, through to shipping cross-platform Flutter apps and untangling slow SQL queries across legacy databases. Along the way, I also spent time teaching web and database development at TAFE Queensland, which sharpened how I explain complex systems and work with non-technical stakeholders.\n\n'
+      'Away from the desk, I am a husband and proud dad. When I have spare time, I am usually out hiking or camping with the family, playing games, or seeing how far I can push my home PC running local LLMs.';
 
   static const List<TechSkillGroup> skillGroups = [
     TechSkillGroup(
@@ -148,22 +149,38 @@ class PortfolioData {
         'PostgreSQL',
         'MySQL',
         'Doctrine ORM',
-        'Database Optimization',
+        'Database Optimisation',
       ],
     ),
   ];
 
   static const List<ProjectItem> projects = [
     ProjectItem(
+      title: 'Client Portal Authentication & Security',
+      client: 'DDH Graham Ltd',
+      category: 'Security & Auth',
+      description:
+      'Built multi-factor authentication and session security for a wealth management portal to meet Australian financial compliance standards.',
+      milestones: [
+        'Implemented SMS multi-factor verification flows for logins and sensitive account actions.',
+        'Built secure password recovery, token refresh, and session timeout handling.',
+        'Configured API routing and access policies through Azure API Management.',
+      ],
+      frontendTech: ['Angular', 'TypeScript'],
+      backendTech: ['.NET 7', 'C#', 'Identity Server'],
+      cloudTech: ['Azure App Service', 'Azure API Management'],
+      externalUrl: 'https://mm.ddhgraham.com.au/',
+    ),
+    ProjectItem(
       title: 'Azure Infrastructure & Database Migration',
       client: 'Australian Money Market (AMM)',
       category: 'Cloud & DevOps',
       description:
-          'Helped plan and execute the migration of a mission-critical CRM system from a single virtual machine IIS hosting to a modern Azure App Service and Azure SQL Server.',
+          'Planned and carried out the migration of a core financial CRM from a single IIS virtual machine to Azure App Service and Azure SQL.',
       milestones: [
-        'Migrated legacy on-premise databases and applications to Azure Cloud.',
-        'Significantly improved system uptime, scalability, and disaster recovery.',
-        'Ensured zero data loss during high-value financial transaction periods.',
+        'Moved legacy on-premises databases and web applications into Azure with minimal cutover disruption.',
+        'Improved day-to-day reliability, scaling capacity, and disaster recovery readiness.',
+        'Completed the transition with zero data loss across active high-value financial accounts.',
       ],
       frontendTech: ['Angular', 'TypeScript'],
       backendTech: ['.NET 7', 'C#', 'Entity Framework', 'Azure SQL'],
@@ -175,11 +192,11 @@ class PortfolioData {
       client: 'Australian Money Market (AMM)',
       category: 'Cloud & DevOps',
       description:
-          'Designed and managed weekly continuous deployment workflows across development, staging, and production environments using Azure DevOps.',
+          'Set up and maintained weekly release pipelines across development, staging, and production environments in Azure DevOps.',
       milestones: [
-        'Automated build and release pipelines, reducing manual deployment time and errors.',
-        'Implemented rigorous staging approvals and rollback strategies.',
-        'Drove continuous feature delivery for both core CRM and Strata platforms.',
+        'Automated build and deployment steps, cutting manual release time and human error.',
+        'Added clear staging sign-offs and reliable rollback paths before production releases.',
+        'Supported steady weekly delivery across both the core CRM and Strata platforms.',
       ],
       frontendTech: [],
       backendTech: [],
@@ -187,15 +204,15 @@ class PortfolioData {
       externalUrl: 'https://moneymarket.com.au',
     ),
     ProjectItem(
-      title: 'Cloud Reporting & Secure Delivery Microservices',
+      title: 'Cloud Reporting & Secure Delivery Services',
       client: 'Australian Money Market (AMM)',
       category: 'Back End & APIs',
       description:
-          'Developed independent cloud micro-functions to handle heavy financial reporting loads without impacting core system performance.',
+          'Built standalone Azure Functions and Logic Apps to run heavy financial reporting jobs outside the main application.',
       milestones: [
-        'Built automated services pulling live production data.',
-        'Engineered secure SFTP pipelines for automated data transfer.',
-        'Implemented secure, automated client email delivery systems.',
+        'Created scheduled jobs to generate reports from live production data without slowing client portals.',
+        'Set up encrypted SFTP workflows for automated institutional file transfers.',
+        'Built automated email delivery with audit logging for client statements and reports.',
       ],
       frontendTech: [],
       backendTech: ['.NET 7', 'C#'],
@@ -203,31 +220,15 @@ class PortfolioData {
       externalUrl: 'https://moneymarket.com.au',
     ),
     ProjectItem(
-      title: 'Banking-Grade Authentication & Security',
-      client: 'DDH Graham Ltd',
-      category: 'Security & Auth',
-      description:
-          'Engineered highly secure authentication systems for a wealth management client portal, ensuring strict financial compliance.',
-      milestones: [
-        'Designed multi-factor SMS verification workflows.',
-        'Implemented robust password recovery and session management.',
-        'Coordinated secure API routing and policy enforcement via Azure API Management.',
-      ],
-      frontendTech: ['Angular', 'TypeScript'],
-      backendTech: ['.NET 7', 'C#', 'Identity Server'],
-      cloudTech: ['Azure App Service', 'Azure API Management'],
-      externalUrl: 'https://mm.ddhgraham.com.au/',
-    ),
-    ProjectItem(
       title: 'Real-Time Identity Verification Integration',
       client: 'DDH Graham Ltd',
       category: 'Back End & APIs',
       description:
-          'Built complex multi-stage onboarding forms incorporating real-time customer identity validation to prevent fraud.',
+          'Built multi-step client onboarding forms with live identity checks to catch fraud early and reduce manual compliance work.',
       milestones: [
-        'Integrated third-party Illion API for live identity checks.',
-        'Streamlined the onboarding process for high-profile wealth management clients.',
-        'Reduced manual administrative verification overhead.',
+        'Integrated the third-party Illion API to verify customer identity documents in real time.',
+        'Simplified the application flow for new wealth management clients.',
+        'Cut down manual back-office verification for the operations team.',
       ],
       frontendTech: ['Angular', 'TypeScript', 'Sass'],
       backendTech: ['.NET 7', 'C#', 'Illion API', 'Entity Framework'],
@@ -235,15 +236,15 @@ class PortfolioData {
       externalUrl: 'https://mm.ddhgraham.com.au/',
     ),
     ProjectItem(
-      title: 'Strata Platform Performance Optimization',
+      title: 'Strata Platform Performance Optimisation',
       client: 'Australian Money Market (AMM)',
       category: 'Full Stack',
       description:
-          'Maintained and optimized a key platform supporting investment and deposit operations for body corporate and strata management organizations.',
+          'Maintained and tuned an investment and deposit platform used daily by body corporate and strata management organisations.',
       milestones: [
-        'Resolved mission-critical data discrepancies and bugs.',
-        'Enhanced transaction processing performance under heavy loads.',
-        'Maintained 99.9% uptime with zero disruption to daily bank operations.',
+        'Tracked down and fixed complex reconciliation bugs and data mismatches.',
+        'Tuned slow queries and transaction processing to stay responsive during peak banking hours.',
+        'Kept uptime at 99.9% without disrupting daily banking operations.',
       ],
       frontendTech: ['Angular', 'TypeScript', 'Bootstrap'],
       backendTech: ['.NET 7', 'C#', 'Entity Framework', 'Azure SQL'],
@@ -255,11 +256,11 @@ class PortfolioData {
       client: 'Cameron Capital Group',
       category: 'Mobile & Flutter',
       description:
-          'Engineered complex proximity-based queries for a loyalty rewards application, allowing users to discover and collect tokens in the physical world.',
+          'Built location-based discovery features for a mobile rewards app so users could find and collect digital tokens at real-world venues.',
       milestones: [
-        'Implemented efficient geolocation queries with Firestore.',
-        'Optimized location tracking for minimal battery consumption.',
-        'Built real-time mapping UI rendering interactive tokens.',
+        'Wrote proximity queries in Cloud Firestore to load nearby tokens quickly.',
+        'Tuned location updates to minimise battery drain while on the move.',
+        'Built an interactive Google Maps view showing live token locations.',
       ],
       frontendTech: ['Flutter', 'Dart', 'Google Maps API'],
       backendTech: ['Cloud Firestore', 'Cloud Functions'],
@@ -270,26 +271,26 @@ class PortfolioData {
       client: 'Cameron Capital Group',
       category: 'Mobile & Flutter',
       description:
-          'Developed a complete mobile application allowing users to redeem perks, and trade or gift digital assets to peers.',
+          'Developed a mobile and web rewards app where members could claim perks and trade or gift digital tokens with friends.',
       milestones: [
-        'Built full cross-platform UI for iOS, Android, and Web.',
-        'Integrated Firebase Authentication and in-app messaging.',
-        'Designed scalable NoSQL database schema for real-time asset trading.',
+        'Shipped a shared Flutter interface across iOS, Android, and web.',
+        'Built user sign-in with Firebase Authentication alongside real-time in-app chat.',
+        'Designed the Firestore data model to handle peer-to-peer token transfers safely.',
       ],
       frontendTech: ['Flutter', 'Dart', 'Custom Animations'],
       backendTech: ['Firebase Auth', 'Cloud Firestore'],
       cloudTech: ['Firebase Hosting'],
     ),
     ProjectItem(
-      title: 'Legacy Database Optimization & Sync Resolution',
+      title: 'Legacy Database Optimisation & Sync Resolution',
       client: 'Brizbrain & Spine',
       category: 'Back End & APIs',
       description:
-          'Diagnosed and resolved severe latency issues in a doctor portal caused by inefficient queries across dual databases.',
+          'Investigated and fixed severe slowdowns in a specialist clinic portal caused by cross-database query bottlenecks.',
       milestones: [
-        'Identified bottleneck SQL queries spanning two distinct SQL server instances.',
-        'Implemented optimized caching and asynchronous data retrieval.',
-        'Greatly enhanced clinical scheduling efficiency for surgeons.',
+        'Pinpointed slow SQL queries running across two separate MSSQL instances.',
+        'Added targeted caching and asynchronous loading to remove page freezes.',
+        'Made daily theatre and appointment scheduling noticeably faster for surgeons and clinic staff.',
       ],
       frontendTech: ['JavaScript', 'HTML5', 'CSS'],
       backendTech: ['PHP', 'Symfony', 'Doctrine ORM', 'MSSQL'],
@@ -297,15 +298,15 @@ class PortfolioData {
       externalUrl: 'https://www.brizbrain.com.au/',
     ),
     ProjectItem(
-      title: 'High-Performance Interactive Roster Grid',
+      title: 'High-Volume Workforce Roster Grid',
       client: 'The Access Group / Definitiv',
       category: 'Front End',
       description:
-          'Engineered a highly responsive workforce scheduling grid capable of handling thousands of shift records simultaneously without UI lag.',
+          'Built a responsive workforce rostering grid capable of rendering and editing thousands of shifts at once without browser lag.',
       milestones: [
-        'Leveraged AG Grid with SvelteJS and TypeScript for silky smooth manipulation.',
-        'Implemented complex data binding and state management.',
-        'Integrated seamlessly with .NET 7 microservices backend.',
+        'Combined AG Grid with SvelteJS and TypeScript to keep scrolling and inline edits smooth.',
+        'Handled complex shift validation rules and client-side state updates.',
+        'Connected the grid cleanly to .NET 7 backend endpoints.',
       ],
       frontendTech: ['SvelteJS', 'AG Grid', 'TypeScript'],
       backendTech: ['.NET 7', 'C#'],
@@ -317,11 +318,11 @@ class PortfolioData {
       client: 'The Access Group / Definitiv',
       category: 'Full Stack',
       description:
-          'Built comprehensive and interactive employee onboarding flows to streamline HR data collection.',
+          'Created guided digital onboarding forms to replace manual paperwork and speed up HR data collection.',
       milestones: [
-        'Designed complex multi-step validation forms.',
-        'Automated data verification processes.',
-        'Reduced HR manual data entry time by approximately 40%.',
+        'Built multi-step forms with clear field validation for tax, superannuation, and banking details.',
+        'Automated backend checks before writing employee records to the core payroll database.',
+        'Cut manual HR data entry time by roughly 40%.',
       ],
       frontendTech: ['SvelteJS', 'TypeScript', 'Razor'],
       backendTech: ['.NET 7', 'C#', 'Entity Framework', 'Azure SQL'],
@@ -329,60 +330,60 @@ class PortfolioData {
       externalUrl: 'https://www.theaccessgroup.com/en-au/products/definitiv/',
     ),
     ProjectItem(
-      title: 'Core Web Vitals Optimization & Theme Rebuild',
+      title: 'Core Web Vitals Optimisation & Theme Rebuild',
       client: 'Fork Force Australia',
       category: 'Front End',
       description:
-          'Executed a complete UI/UX and architectural overhaul of a 12-year-old enterprise platform to maximize SEO and performance metrics.',
+          'Rebuilt the frontend and theme architecture of a 12-year-old commercial website to improve search rankings and page speed.',
       milestones: [
-        'Rebuilt legacy WordPress theme using zero heavy libraries.',
-        'Utilized pure PHP and vanilla JavaScript for lightning-fast load times.',
-        'Achieved significant improvements in Google Core Web Vitals.',
+        'Replaced a bloated legacy WordPress theme without relying on heavy frontend libraries.',
+        'Wrote clean PHP, semantic HTML, and vanilla JavaScript to keep page weight low.',
+        'Delivered strong gains across Google Core Web Vitals and mobile load times.',
       ],
       frontendTech: ['CSS', 'Vanilla JavaScript', 'HTML5'],
       backendTech: ['PHP', 'WordPress Custom Theme', 'MySQL'],
       cloudTech: ['WP Engine', 'NGINX'],
     ),
     ProjectItem(
-      title: 'Legacy System API Integration Pipeline',
+      title: 'Legacy Inventory & Website Integration',
       client: 'Fork Force Australia',
       category: 'Cloud & DevOps',
       description:
-          'Architected an automated bridge between modern web properties and legacy internal inventory systems.',
+          'Connected an internal FileMaker Pro inventory system to public websites so stock listings stayed accurate automatically.',
       milestones: [
-        'Integrated FileMaker Pro inventory systems with online web product catalogs.',
-        'Configured automated Zapier API bridges for lead and data routing.',
-        'Designed continuous deployment pipelines on WP Engine.',
+        'Synced FileMaker Pro equipment data directly with online product catalogues.',
+        'Set up Zapier and REST API workflows to route customer enquiries to sales staff.',
+        'Configured automated deployment pipelines on WP Engine.',
       ],
       frontendTech: [],
       backendTech: ['FileMaker Pro', 'REST APIs', 'PHP'],
       cloudTech: ['WP Engine', 'Zapier Automation'],
     ),
     ProjectItem(
-      title: 'Headless CMS & JAMstack Portals',
+      title: 'Headless CMS & Campaign Microsites',
       client: 'Fork Force Australia',
       category: 'Full Stack',
       description:
-          'Developed a series of targeted, high-performance JAMstack mini-sites backed by Headless CMS architectures.',
+          'Built a suite of fast campaign microsites backed by headless CMS platforms so marketing teams could publish pages independently.',
       milestones: [
-        'Engineered dynamic landing experiences using Next.js, React, and TailwindCSS.',
-        'Configured Headless CMS workflows with Contentful, Prismic, and GraphQL.',
-        'Automated deployments via Vercel CI/CD pipelines.',
+        'Built responsive sites with Next.js, React, TypeScript, and TailwindCSS.',
+        'Connected Contentful and Prismic via GraphQL for structured content editing.',
+        'Set up automated preview and production deployments on Vercel and Netlify.',
       ],
       frontendTech: ['Next.js', 'GatsbyJS', 'React', 'TypeScript', 'TailwindCSS'],
       backendTech: ['Contentful', 'Prismic', 'GraphQL'],
       cloudTech: ['Vercel', 'Netlify'],
     ),
     ProjectItem(
-      title: 'Corporate Web Portal Engineering',
+      title: 'Corporate Web Portal & Hosting',
       client: 'Flying Donkey IT',
       category: 'Full Stack',
       description:
-          'Engineered a modern corporate web portal focused on seamless user experience and performance.',
+          'Built and hosted a fast, responsive company web portal backed by .NET and AWS infrastructure.',
       milestones: [
-        'Built responsive navigation flows using Angular 16.',
-        'Refined interactive UI animations and components.',
-        'Maintained underlying AWS EC2 and Windows Server infrastructure.',
+        'Developed responsive page layouts and navigation in Angular 16.',
+        'Built reusable UI components and subtle interface transitions.',
+        'Managed hosting across AWS EC2, IIS, and Windows Server 2022.',
       ],
       frontendTech: ['Angular 16', 'TypeScript', 'Bootstrap', 'Sass'],
       backendTech: ['.NET 7', 'C#', 'Entity Framework'],
@@ -390,15 +391,15 @@ class PortfolioData {
       externalUrl: 'https://flyingdonkey.com.au/',
     ),
     ProjectItem(
-      title: 'Marketing Analytics & Telemetry Integration',
+      title: 'Marketing Analytics & Event Tracking',
       client: 'Flying Donkey IT',
       category: 'Front End',
       description:
-          'Implemented advanced tracking capabilities to drive conversion rates and enable data-informed decision making.',
+          'Added structured analytics tracking across the website so the marketing team could measure conversions accurately.',
       milestones: [
-        'Integrated Google Tag Manager (GTAG) across the portal.',
-        'Customized event telemetry for specific user interactions.',
-        'Enabled marketing teams to accurately optimize ad spend based on structured data.',
+        'Rolled out Google Tag Manager across key landing pages and enquiry flows.',
+        'Configured custom event tracking for form submissions and user interactions.',
+        'Gave the marketing team reliable conversion data to guide ad spend.',
       ],
       frontendTech: ['Angular 16', 'TypeScript', 'Google Tag Manager'],
       backendTech: [],
@@ -413,12 +414,12 @@ class PortfolioData {
       company: 'XAVROM Digital Solutions',
       period: '01/2021 – Present',
       summary:
-          'Providing end-to-end full-stack web and cross-platform software engineering services to business clients across Australia.',
+          'Delivering end-to-end web, API, and mobile software projects for Australian businesses.',
       achievements: [
-        'Architect and deliver end-to-end web applications, custom REST APIs (.NET / Symfony), and mobile apps (Flutter).',
-        'Implement cloud infrastructure and automated CI/CD pipelines on Microsoft Azure.',
-        'Lead UI/UX redesigns and Core Web Vitals optimization, resulting in marked increases in client engagement.',
-        'Deliver cross-platform mobile apps for iOS and Android with Flutter and Firebase backends.',
+        'Design and build full-stack web applications, REST APIs (.NET and Symfony), and cross-platform Flutter apps.',
+        'Set up cloud hosting, SQL databases, and automated CI/CD pipelines on Microsoft Azure.',
+        'Rebuild slow legacy sites with a focus on usability and Core Web Vitals optimisation, lifting search visibility and customer enquiries.',
+        'Ship iOS and Android apps backed by Flutter and Google Firebase.',
       ],
     ),
     WorkExperienceItem(
@@ -426,11 +427,11 @@ class PortfolioData {
       company: 'Fork Force Australia',
       period: '05/2024 – 10/2024',
       summary:
-          'Recruited as principal web developer to oversee dynamic web architectures, JAMstack mini-sites, and a complete rebuild of the core company digital presence.',
+          'Brought in as lead web developer to rebuild the main company website, maintain campaign microsites, and connect internal inventory tools.',
       achievements: [
-        'Revamped 12-year-old custom WordPress infrastructure using clean PHP, pure CSS, and vanilla JavaScript for minimal footprint.',
-        'Architected automated deployment workflows on Vercel and WP Engine, integrating Zapier and custom PowerShell automation.',
-        'Engineered features across headless CMS solutions including Contentful, Prismic, and FileMaker Pro.',
+        'Rebuilt a 12-year-old custom WordPress site from scratch using clean PHP, CSS, and vanilla JavaScript to keep load times fast.',
+        'Automated deployments across Vercel and WP Engine, supported by Zapier integrations and PowerShell scripts.',
+        'Built new features across Contentful, Prismic, and internal FileMaker Pro systems.',
       ],
     ),
     WorkExperienceItem(
@@ -438,24 +439,24 @@ class PortfolioData {
       company: 'Flying Donkey IT',
       period: '04/2022 – 01/2024',
       summary:
-          'Designed Azure Cloud infrastructure, deployed CI/CD pipelines, and developed full-stack solutions for enterprise fintech and healthcare clients.',
+          'Built full-stack web applications, managed Azure infrastructure, and ran CI/CD release pipelines for fintech, payroll, and healthcare clients.',
       achievements: [
-        'Coordinated release management for premier banking clients including Australian Money Market and DDH Graham Ltd.',
-        'Built automated Azure DevOps deployment pipelines reducing manual deployment effort and minimizing downtime.',
-        'Developed robust, multi-factor authentication systems tailored for banking compliance.',
-        'Engineered and scaled web applications across .NET 7, C#, Angular, React, Svelte, PHP, and Azure SQL.',
+        'Managed weekly production releases for financial services clients including Australian Money Market and DDH Graham Ltd.',
+        'Built Azure DevOps build and release pipelines that cut manual deployment work and reduced release downtime.',
+        'Implemented multi-factor authentication and identity verification flows to meet financial compliance requirements.',
+        'Delivered production features across .NET 7, C#, Angular, React, Svelte, PHP, and Azure SQL.',
       ],
     ),
     WorkExperienceItem(
-      role: 'Tertiary Teacher - ICT (Web & Database)',
+      role: 'Tertiary Teacher – ICT (Web & Database)',
       company: 'TAFE Queensland',
       period: '08/2021 – 04/2022',
       summary:
-          'Delivered Diploma-level software and web engineering courses, mentoring future developers in foundational and advanced computer science topics.',
+          'Taught Diploma-level web development and database design courses, supporting students moving into software careers.',
       achievements: [
-        'Instructed Diploma of Database Design & Development, Diploma of Web Development, and Diploma of IT.',
-        'Mentored students in full-stack programming (HTML, CSS, JavaScript, PHP, SQL) and normalized relational database design.',
-        'Honed exceptional communication skills breaking down deep architectural concepts for diverse audiences.',
+        'Delivered classes across the Diploma of Database Design & Development, Diploma of Web Development, and Diploma of IT.',
+        'Guided students through HTML, CSS, JavaScript, PHP, SQL, and normalised relational database design.',
+        'Practised breaking down complex technical ideas into clear, practical lessons for people from all backgrounds.',
       ],
     ),
     WorkExperienceItem(
@@ -463,23 +464,23 @@ class PortfolioData {
       company: 'Cameron Capital Group',
       period: '01/2021 – 09/2021',
       summary:
-          'Spearheaded development of a real-time loyalty rewards mobile application using Flutter, Dart, and Google Firebase.',
+          'Led the development of a real-time loyalty and rewards app across mobile and web using Flutter, Dart, and Google Firebase.',
       achievements: [
-        'Built complete cross-platform application with Flutter and Google Firebase.',
-        'Implemented Firestore NoSQL schemas, real-time queries, and geolocation token distribution.',
-        'Created custom animations, token trading flows, and in-app chat systems.',
+        'Built and shipped the cross-platform app for iOS, Android, and web from a single Flutter codebase.',
+        'Designed Cloud Firestore schemas, real-time listeners, and location-based token discovery.',
+        'Built custom UI animations, peer-to-peer token trading flows, and in-app chat.',
       ],
     ),
     WorkExperienceItem(
       role: 'Hardware Systems Technician',
-      company: 'EB Games - Refurbishment Center',
+      company: 'EB Games – Refurbishment Centre',
       period: '11/2012 – 02/2020',
       summary:
-          '8 years of deep hardware-level diagnostics, component rework, and root-cause troubleshooting across high-volume consumer electronics.',
+          'Spent eight years diagnosing board-level faults, reworking surface-mount components, and repairing high-volume consumer electronics.',
       achievements: [
-        'Repaired and refurbished thousands of complex micro-electronic devices (PlayStation, Xbox, Nintendo, iPad, iPhone).',
-        'Cultivated methodical problem-solving and analytical instincts that seamlessly translate into software debugging and optimization.',
-        'Developed comprehensive understanding of physical computer architecture and low-level system constraints.',
+        'Diagnosed and repaired thousands of consoles, phones, and tablets across PlayStation, Xbox, Nintendo, and Apple hardware.',
+        'Built a patient, root-cause approach to fault-finding that carries directly into debugging complex software systems.',
+        'Gained a practical grounding in computer hardware, memory, and low-level system behaviour.',
       ],
     ),
   ];
@@ -491,7 +492,7 @@ class PortfolioData {
       period: '06/2025 – Present (Final Year)',
       highlight: 'GPA: 6.58 / 7.0',
       details:
-          'Majoring in Software Application Development. Only 4 subjects remaining before graduation with a light 2-subject trimester load, actively seeking full-time opportunities.',
+          'Majoring in Software Application Development. Four subjects remaining on a light two-subject trimester load, and available for full-time software engineering roles.',
     ),
     EducationItem(
       degree: 'Diploma of Database Design & Development',
@@ -499,7 +500,7 @@ class PortfolioData {
       period: '01/2020 – 12/2020',
       highlight: 'Awarded Graduate of the Year',
       details:
-          'Graduated at the top of the cohort. Recognized for academic excellence, leadership, and generous mentorship of classmates.',
+          'Graduate of the year. Recognised for academic results, steady leadership in group projects, and helping classmates work through tough coursework.',
     ),
   ];
 
