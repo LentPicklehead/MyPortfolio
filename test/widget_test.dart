@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_portfolio/UI/components/frosted_nav_bar.dart';
 import 'package:my_portfolio/UI/components/theme_toggle_switch.dart';
+import 'package:my_portfolio/data/blog_data.dart';
 import 'package:my_portfolio/main.dart';
 import 'package:my_portfolio/services/analytics_service.dart';
 import 'package:my_portfolio/theme/app_theme.dart';
@@ -74,6 +75,16 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Curriculum Vitae'), findsWidgets);
 
+    // Tap Dev Diary tab in navbar
+    await tester.tap(find.descendant(
+      of: find.byType(FrostedNavBar),
+      matching: find.text('Dev Diary'),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Dev Diary'), findsWidgets);
+    expect(find.text('Reflective Journal'.toUpperCase()), findsWidgets);
+
     // Tap Contact tab in navbar
     await tester.tap(find.descendant(
       of: find.byType(FrostedNavBar),
@@ -135,9 +146,121 @@ void main() {
       completes,
     );
     await expectLater(
+      analyticsService.logPortfolioTab(4),
+      completes,
+    );
+    await expectLater(
       analyticsService.logEvent(name: 'test_event', parameters: {'test': 'true'}),
       completes,
     );
+  });
+
+  testWidgets('Dev Diary renders 10-20 posts, filters cleanly, opens modal on desktop and fullscreen on mobile', (WidgetTester tester) async {
+    // 1. Desktop modal behaviour
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(const PhilHopePortfolioApp());
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await tester.tap(find.descendant(
+      of: find.byType(FrostedNavBar),
+      matching: find.text('Dev Diary'),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    // Verify 10-20 blog posts exist in BlogData and all are dated 4th December 2026
+    expect(BlogData.posts.length, inInclusiveRange(10, 20));
+    for (final post in BlogData.posts) {
+      expect(post.publishedDate, equals('4th December 2026'));
+    }
+
+    // Select one category AND multiple tags simultaneously
+    final categoryChip = find.widgetWithText(ChoiceChip, 'ICT & AI Trends');
+    await tester.ensureVisible(categoryChip);
+    await tester.pump();
+    await tester.tap(categoryChip);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final aiTagChip = find.widgetWithText(FilterChip, '#AI & LLMs');
+    await tester.ensureVisible(aiTagChip);
+    await tester.pump();
+    await tester.tap(aiTagChip);
+    await tester.pump();
+
+    final securityTagChip = find.widgetWithText(FilterChip, '#Security');
+    await tester.ensureVisible(securityTagChip);
+    await tester.pump();
+    await tester.tap(securityTagChip);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(tester.widget<FilterChip>(aiTagChip).selected, isTrue);
+    expect(tester.widget<FilterChip>(securityTagChip).selected, isTrue);
+
+    // Open a blog entry card -> desktop modal opens with close button
+    final readEntryFinder = find.text('Read Article').first;
+    await tester.ensureVisible(readEntryFinder);
+    await tester.pump(const Duration(milliseconds: 850));
+    await Scrollable.ensureVisible(
+      tester.element(readEntryFinder),
+      alignment: 0.5,
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(readEntryFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('Back to Dev Diary'), findsOneWidget);
+    expect(find.text('Supporting Artefacts & Employability Relevance'), findsNothing);
+    expect(find.byIcon(Icons.close_rounded), findsWidgets);
+
+    // Close modal via top-right close button
+    await tester.tap(find.byIcon(Icons.close_rounded).first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Back to Dev Diary'), findsNothing);
+
+    // 2. Mobile fullscreen reader + drawer Dev Diary link before Contact
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    final devDiaryDrawer = tester.getTopLeft(find.text('Dev Diary').last);
+    final contactDrawer = tester.getTopLeft(find.text('Contact').last);
+    expect(devDiaryDrawer.dy, lessThan(contactDrawer.dy));
+
+    await tester.tap(find.text('Dev Diary').last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    // Open a blog entry on mobile -> fullscreen reader with top-right close button
+    final mobileReadEntry = find.text('Read Article').first;
+    await Scrollable.ensureVisible(
+      tester.element(mobileReadEntry),
+      alignment: 0.5,
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 850));
+    await tester.tap(mobileReadEntry);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('Back to Dev Diary'), findsOneWidget);
+    final closePos = tester.getTopRight(find.byIcon(Icons.close_rounded).first);
+    expect(closePos.dx, greaterThan(300));
+
+    await tester.tap(find.byIcon(Icons.close_rounded).first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Back to Dev Diary'), findsNothing);
   });
 
   testWidgets('Theme defaults to system preference and toggles in desktop AppBar', (WidgetTester tester) async {

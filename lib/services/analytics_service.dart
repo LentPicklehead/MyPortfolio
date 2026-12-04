@@ -87,6 +87,8 @@ class AnalyticsService {
       case 2:
         return (screenName: 'CV & Experience', screenClass: 'CVPage');
       case 3:
+        return (screenName: 'Dev Diary', screenClass: 'DevDiaryPage');
+      case 4:
         return (screenName: 'Contact', screenClass: 'ContactPage');
       default:
         return (screenName: 'Unknown Tab ($index)', screenClass: 'PortfolioShell');

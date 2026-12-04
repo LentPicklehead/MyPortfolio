@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget {
           label: isMobile
               ? 'Available for full-time roles'
               : 'Available for full-time roles • Brisbane, AU / Remote',
-          onTap: () => onNavigate(3),
+          onTap: () => onNavigate(4),
         ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.2, end: 0),
 
         const SizedBox(height: 24),
@@ -215,7 +215,7 @@ class HomePage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              onPressed: () => onNavigate(3),
+              onPressed: () => onNavigate(4),
               icon: const Icon(Icons.mail_outline_rounded, size: 18),
               label: Text(
                 'Get In Touch',
@@ -849,7 +849,7 @@ class HomePage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              onPressed: () => onNavigate(3),
+              onPressed: () => onNavigate(4),
               icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
               label: Text(
                 'Start a Conversation',

@@ -31,7 +31,7 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
     final colors = context.colors;
     final screenWidth = MediaQuery.sizeOf(context).width;
     final showMobileNav = screenWidth < 850;
-    final showSocialIcons = screenWidth >= 1320;
+    final showSocialIcons = screenWidth >= 1400;
 
     return ClipRRect(
       child: BackdropFilter(
@@ -91,98 +91,114 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
 
-                const Spacer(),
-
                 if (!showMobileNav)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _NavTab(
-                        label: 'Home',
-                        isSelected: selectedIndex == 0,
-                        onTap: () => onTabSelected(0),
-                      ),
-                      _NavTab(
-                        label: 'Projects',
-                        isSelected: selectedIndex == 1,
-                        onTap: () => onTabSelected(1),
-                      ),
-                      _NavTab(
-                        label: screenWidth < 1050 ? 'CV' : 'CV & Experience',
-                        isSelected: selectedIndex == 2,
-                        onTap: () => onTabSelected(2),
-                      ),
-                      _NavTab(
-                        label: 'Contact',
-                        isSelected: selectedIndex == 3,
-                        onTap: () => onTabSelected(3),
-                      ),
-                      if (showSocialIcons) ...[
-                        const SizedBox(width: 8),
-                        SizedBox(
-                          height: 24,
-                          child: VerticalDivider(
-                            color: colors.border,
-                            width: 20,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 16),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerRight,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _NavTab(
+                                label: 'Home',
+                                isSelected: selectedIndex == 0,
+                                onTap: () => onTabSelected(0),
+                              ),
+                              _NavTab(
+                                label: 'Projects',
+                                isSelected: selectedIndex == 1,
+                                onTap: () => onTabSelected(1),
+                              ),
+                              _NavTab(
+                                label: screenWidth < 1100 ? 'CV' : 'CV & Experience',
+                                isSelected: selectedIndex == 2,
+                                onTap: () => onTabSelected(2),
+                              ),
+                              _NavTab(
+                                label: 'Dev Diary',
+                                isSelected: selectedIndex == 3,
+                                onTap: () => onTabSelected(3),
+                              ),
+                              _NavTab(
+                                label: 'Contact',
+                                isSelected: selectedIndex == 4,
+                                onTap: () => onTabSelected(4),
+                              ),
+                              if (showSocialIcons) ...[
+                                const SizedBox(width: 6),
+                                SizedBox(
+                                  height: 24,
+                                  child: VerticalDivider(
+                                    color: colors.border,
+                                    width: 16,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: 'GitHub Profile',
+                                  icon: FaIcon(
+                                    FontAwesomeIcons.github,
+                                    size: 18,
+                                    color: colors.textSecondary,
+                                  ),
+                                  hoverColor: colors.cyan.withValues(alpha: 0.1),
+                                  onPressed: () =>
+                                      UrlHelper.openUrl(PortfolioData.github),
+                                ),
+                                IconButton(
+                                  tooltip: 'LinkedIn Profile',
+                                  icon: FaIcon(
+                                    FontAwesomeIcons.linkedinIn,
+                                    size: 18,
+                                    color: colors.textSecondary,
+                                  ),
+                                  hoverColor: colors.cyan.withValues(alpha: 0.1),
+                                  onPressed: () =>
+                                      UrlHelper.openUrl(PortfolioData.linkedin),
+                                ),
+                              ],
+                              const SizedBox(width: 10),
+                              OutlinedButton.icon(
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: colors.cyan,
+                                  side: BorderSide(
+                                    color: colors.cyan,
+                                    width: 1.5,
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 11,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                onPressed: () => onTabSelected(4),
+                                icon: const Icon(Icons.send_rounded, size: 14),
+                                label: Text(
+                                  "Let's Talk",
+                                  style: GoogleFonts.spaceGrotesk(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              ThemeToggleSwitch(
+                                isDarkMode: isDarkMode,
+                                onChanged: onThemeChanged,
+                              ),
+                            ],
                           ),
                         ),
-                        IconButton(
-                          tooltip: 'GitHub Profile',
-                          icon: FaIcon(
-                            FontAwesomeIcons.github,
-                            size: 18,
-                            color: colors.textSecondary,
-                          ),
-                          hoverColor: colors.cyan.withValues(alpha: 0.1),
-                          onPressed: () =>
-                              UrlHelper.openUrl(PortfolioData.github),
-                        ),
-                        IconButton(
-                          tooltip: 'LinkedIn Profile',
-                          icon: FaIcon(
-                            FontAwesomeIcons.linkedinIn,
-                            size: 18,
-                            color: colors.textSecondary,
-                          ),
-                          hoverColor: colors.cyan.withValues(alpha: 0.1),
-                          onPressed: () =>
-                              UrlHelper.openUrl(PortfolioData.linkedin),
-                        ),
-                      ],
-                      const SizedBox(width: 10),
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: colors.cyan,
-                          side: BorderSide(
-                            color: colors.cyan,
-                            width: 1.5,
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 12,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        onPressed: () => onTabSelected(3),
-                        icon: const Icon(Icons.send_rounded, size: 14),
-                        label: Text(
-                          "Let's Talk",
-                          style: GoogleFonts.spaceGrotesk(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                          ),
-                        ),
                       ),
-                      const SizedBox(width: 12),
-                      ThemeToggleSwitch(
-                        isDarkMode: isDarkMode,
-                        onChanged: onThemeChanged,
-                      ),
-                    ],
+                    ),
                   )
-                else
+                else ...[
+                  const Spacer(),
                   // Mobile Hamburger
                   Builder(
                     builder: (context) => IconButton(
@@ -193,6 +209,7 @@ class FrostedNavBar extends StatelessWidget implements PreferredSizeWidget {
                       onPressed: () => Scaffold.of(context).openDrawer(),
                     ),
                   ),
+                ],
               ],
             ),
           ),
@@ -235,7 +252,7 @@ class _NavTabState extends State<_NavTab> {
       hoverColor: Colors.transparent,
       splashColor: colors.cyan.withValues(alpha: 0.1),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

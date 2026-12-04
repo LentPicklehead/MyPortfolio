@@ -8,6 +8,7 @@ import 'UI/components/frosted_nav_bar.dart';
 import 'UI/components/portfolio_drawer.dart';
 import 'UI/pages/contact_page.dart';
 import 'UI/pages/cv_page.dart';
+import 'UI/pages/dev_diary_page.dart';
 import 'UI/pages/home_page.dart';
 import 'UI/pages/projects_page.dart';
 
@@ -99,6 +100,7 @@ class _PortfolioShellState extends State<PortfolioShell> {
       HomePage(onNavigate: _onTabSelected),
       const ProjectsPage(title: 'Projects'),
       const CVPage(title: 'CV & Experience'),
+      const DevDiaryPage(title: 'Dev Diary'),
       const ContactPage(title: 'Contact'),
     ];
 

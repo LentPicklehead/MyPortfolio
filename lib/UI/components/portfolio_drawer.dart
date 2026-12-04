@@ -132,12 +132,21 @@ class PortfolioDrawer extends StatelessWidget {
                     },
                   ),
                   _DrawerItem(
-                    icon: FontAwesomeIcons.envelope,
-                    label: 'Contact',
+                    icon: FontAwesomeIcons.bookOpen,
+                    label: 'Dev Diary',
                     isSelected: selectedIndex == 3,
                     onTap: () {
                       Navigator.pop(context);
                       onTabSelected(3);
+                    },
+                  ),
+                  _DrawerItem(
+                    icon: FontAwesomeIcons.envelope,
+                    label: 'Contact',
+                    isSelected: selectedIndex == 4,
+                    onTap: () {
+                      Navigator.pop(context);
+                      onTabSelected(4);
                     },
                   ),
                 ],
