@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'data/blog_data.dart';
 import 'services/analytics_service.dart';
 import 'services/auth_service.dart';
 import 'services/firestore_service.dart';
@@ -72,12 +73,29 @@ class PortfolioShell extends StatefulWidget {
 class _PortfolioShellState extends State<PortfolioShell> {
   int _selectedIndex = 0;
   int _previousIndex = 0;
+  bool _didPrecacheBlogImages = false;
 
   @override
   void initState() {
     super.initState();
     // Track initial screen view
     AnalyticsService().logPortfolioTab(_selectedIndex);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didPrecacheBlogImages) {
+      _didPrecacheBlogImages = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        for (final post in BlogData.posts) {
+          unawaited(
+            precacheImage(AssetImage(post.imageAsset), context).catchError((_) {}),
+          );
+        }
+      });
+    }
   }
 
   void _onTabSelected(int index) {

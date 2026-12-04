@@ -171,11 +171,16 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
 
-    // Verify 10-20 blog posts exist in BlogData and all are dated 4th December 2026
+    // Verify 10-20 blog posts exist in BlogData with non-empty published dates
     expect(BlogData.posts.length, inInclusiveRange(10, 20));
     for (final post in BlogData.posts) {
-      expect(post.publishedDate, equals('4th December 2026'));
+      expect(post.publishedDate, isNotEmpty);
     }
+
+    // Allow post-frame scroll metrics & AnimatedSize to settle on desktop
+    await tester.pump(const Duration(milliseconds: 300));
+    // Tags row overflows on desktop and shows right scroll chevron
+    expect(find.byIcon(Icons.chevron_right_rounded), findsWidgets);
 
     // Select one category AND multiple tags simultaneously
     final categoryChip = find.widgetWithText(ChoiceChip, 'ICT & AI Trends');

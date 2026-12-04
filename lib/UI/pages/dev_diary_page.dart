@@ -6,6 +6,7 @@ import '../../data/blog_data.dart';
 import '../../services/analytics_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/url_helper.dart';
+import '../components/horizontal_pill_scroll_bar.dart';
 import '../components/hover_card.dart';
 import '../components/max_width_container.dart';
 import '../components/responsive_layout.dart';
@@ -109,7 +110,7 @@ class _DevDiaryPageState extends State<DevDiaryPage> {
       );
     }).toList();
 
-    return _HorizontalPillScrollBar(
+    return HorizontalPillScrollBar(
       scrollTooltipPrefix: 'categories',
       children: chips,
     );
@@ -192,7 +193,7 @@ class _DevDiaryPageState extends State<DevDiaryPage> {
       }),
     ];
 
-    return _HorizontalPillScrollBar(
+    return HorizontalPillScrollBar(
       scrollTooltipPrefix: 'tags',
       accentColor: colors.sky,
       children: chips,
@@ -585,19 +586,11 @@ class _DevDiaryPageState extends State<DevDiaryPage> {
                     border: Border.all(color: colors.border),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Image.asset(
-                    post.imageAsset,
-                    fit: BoxFit.cover,
+                  child: _BlogTopicImage(
+                    assetPath: post.imageAsset,
                     semanticLabel: post.imageAlt,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Center(
-                        child: Icon(
-                          Icons.article_outlined,
-                          size: 36,
-                          color: accent.withValues(alpha: 0.6),
-                        ),
-                      );
-                    },
+                    accentColor: accent,
+                    fallbackIconSize: 36,
                   ),
                 ),
               ),
@@ -709,166 +702,61 @@ class _DevDiaryPageState extends State<DevDiaryPage> {
   }
 }
 
-class _HorizontalPillScrollBar extends StatefulWidget {
-  final List<Widget> children;
-  final String scrollTooltipPrefix;
-  final Color? accentColor;
+class _BlogTopicImage extends StatelessWidget {
+  final String assetPath;
+  final String semanticLabel;
+  final Color accentColor;
+  final double fallbackIconSize;
 
-  const _HorizontalPillScrollBar({
-    required this.children,
-    required this.scrollTooltipPrefix,
-    this.accentColor,
+  const _BlogTopicImage({
+    required this.assetPath,
+    required this.semanticLabel,
+    required this.accentColor,
+    required this.fallbackIconSize,
   });
 
   @override
-  State<_HorizontalPillScrollBar> createState() =>
-      _HorizontalPillScrollBarState();
-}
-
-class _HorizontalPillScrollBarState extends State<_HorizontalPillScrollBar> {
-  final ScrollController _controller = ScrollController();
-  bool _canScrollLeft = false;
-  bool _canScrollRight = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller.addListener(_updateArrows);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _updateArrows());
-  }
-
-  @override
-  void dispose() {
-    _controller.removeListener(_updateArrows);
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _updateArrows() {
-    if (!mounted || !_controller.hasClients) return;
-    final pos = _controller.position;
-    final canLeft = pos.pixels > 2.0;
-    final canRight =
-        pos.maxScrollExtent > 2.0 && pos.pixels < pos.maxScrollExtent - 2.0;
-
-    if (canLeft != _canScrollLeft || canRight != _canScrollRight) {
-      setState(() {
-        _canScrollLeft = canLeft;
-        _canScrollRight = canRight;
-      });
-    }
-  }
-
-  void _scrollBy(double delta) {
-    if (!_controller.hasClients) return;
-    final pos = _controller.position;
-    final target = (pos.pixels + delta).clamp(0.0, pos.maxScrollExtent);
-    _controller.animateTo(
-      target,
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
-    );
-  }
-
-  Widget _buildArrowButton({
-    required IconData icon,
-    required String tooltip,
-    required VoidCallback onTap,
-    required bool isLeft,
-  }) {
-    final colors = context.colors;
-    final accent = widget.accentColor ?? colors.cyan;
-
-    return Padding(
-      padding: EdgeInsets.only(
-        right: isLeft ? 8.0 : 0.0,
-        left: isLeft ? 0.0 : 8.0,
-        bottom: 4.0,
-      ),
-      child: Tooltip(
-        message: tooltip,
-        child: Material(
-          color: colors.surface,
-          shape: CircleBorder(
-            side: BorderSide(
-              color: accent.withValues(alpha: 0.45),
-              width: 1.2,
-            ),
-          ),
-          child: InkWell(
-            onTap: onTap,
-            customBorder: const CircleBorder(),
-            splashColor: accent.withValues(alpha: 0.15),
-            child: SizedBox(
-              width: 32,
-              height: 32,
-              child: Icon(
-                icon,
-                size: 19,
-                color: accent,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final isMobile = ResponsiveLayout.isMobile(context);
-    final row = Row(children: widget.children);
-
-    if (!isMobile) {
-      return SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: row,
-      );
-    }
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        AnimatedSize(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
-          child: _canScrollLeft
-              ? _buildArrowButton(
-                  icon: Icons.chevron_left_rounded,
-                  tooltip: 'Scroll ${widget.scrollTooltipPrefix} left',
-                  onTap: () => _scrollBy(-160),
-                  isLeft: true,
-                )
-              : const SizedBox.shrink(),
-        ),
-        Expanded(
-          child: NotificationListener<ScrollMetricsNotification>(
-            onNotification: (_) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                _updateArrows();
-              });
-              return false;
-            },
-            child: SingleChildScrollView(
-              controller: _controller,
-              scrollDirection: Axis.horizontal,
-              child: row,
+    return Image.asset(
+      assetPath,
+      fit: BoxFit.cover,
+      semanticLabel: semanticLabel,
+      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+        if (wasSynchronouslyLoaded) {
+          return child;
+        }
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            if (frame == null)
+              Center(
+                child: SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.2,
+                    color: accentColor,
+                  ),
+                ),
+              ),
+            AnimatedOpacity(
+              opacity: frame == null ? 0.0 : 1.0,
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOut,
+              child: child,
             ),
+          ],
+        );
+      },
+      errorBuilder: (context, error, stackTrace) {
+        return Center(
+          child: Icon(
+            Icons.article_outlined,
+            size: fallbackIconSize,
+            color: accentColor.withValues(alpha: 0.6),
           ),
-        ),
-        AnimatedSize(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
-          child: _canScrollRight
-              ? _buildArrowButton(
-                  icon: Icons.chevron_right_rounded,
-                  tooltip: 'Scroll ${widget.scrollTooltipPrefix} right',
-                  onTap: () => _scrollBy(160),
-                  isLeft: false,
-                )
-              : const SizedBox.shrink(),
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -980,19 +868,11 @@ class _BlogReaderModal extends StatelessWidget {
                       border: Border.all(color: colors.border),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Image.asset(
-                      post.imageAsset,
-                      fit: BoxFit.cover,
+                    child: _BlogTopicImage(
+                      assetPath: post.imageAsset,
                       semanticLabel: post.imageAlt,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Center(
-                          child: Icon(
-                            Icons.article_outlined,
-                            size: 44,
-                            color: accentColor.withValues(alpha: 0.6),
-                          ),
-                        );
-                      },
+                      accentColor: accentColor,
+                      fallbackIconSize: 44,
                     ),
                   ),
                 ),
